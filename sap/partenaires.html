@@ -121,6 +121,10 @@ tbody th{font-weight:700;color:var(--encre-forte)}
 .sub{display:block;font-weight:400;font-size:1rem;color:var(--gris);line-height:1.4}
 td.paye{font-weight:700;font-size:1.1875rem;color:var(--encre-forte)}
 .etq{display:none}
+.avantage{font-size:.9375rem;line-height:1.5;font-weight:400;color:var(--gris)}
+.avantage ul{margin:.25rem 0 0;padding-left:1.25rem}
+div.avantage{margin:.875rem 0 1.25rem}
+.aditer p.avantage{font-size:.9375rem;color:var(--gris);margin:0 0 .75rem}
 
 .etapes{list-style:none;margin:1.25rem 0 0;padding:0;counter-reset:e}
 .etapes li{
@@ -334,7 +338,7 @@ footer strong{color:var(--encre)}
         <li><strong>Un besoin de conseil juridique ou fiscal</strong>&nbsp;: un choix à trancher, un arbitrage, un recours à rédiger. Nous assistons, nous ne conseillons pas.</li>
         <li><strong>Titre de séjour, naturalisation, recours devant un tribunal</strong>&nbsp;: ces démarches relèvent d'un avocat ou d'une permanence habilitée.</li>
         <li><strong>Un achat de matériel ou de logiciel, ou une récupération de données sur un appareil en panne</strong>&nbsp;: nous ne vendons rien, et nous n'intervenons pas sur un appareil en panne.</li>
-        <li><strong>Une personne sans moyen de payer la prestation.</strong> Notre service est payant, y compris pour le format court à 30&nbsp;€. Une personne en difficulté financière relève d'abord d'un écrivain public, d'une permanence associative ou d'un accompagnement social gratuit&nbsp;: c'est vers eux qu'il faut l'orienter, pas vers nous.</li>
+        <li><strong>Une personne sans moyen de payer la prestation.</strong> Notre service est payant, y compris pour le format court à 30&nbsp;€ TTC (29,38&nbsp;€ HT pour les papiers, 27,65&nbsp;€ HT pour l'ordinateur). Une personne en difficulté financière relève d'abord d'un écrivain public, d'une permanence associative ou d'un accompagnement social gratuit&nbsp;: c'est vers eux qu'il faut l'orienter, pas vers nous.</li>
         <li><strong>Une situation qui appelle un travailleur social</strong>&nbsp;: protection, mise sous mesure, danger, isolement grave. Nous ne sommes ni un service social ni un service de veille.</li>
       </ul>
     </div>
@@ -348,37 +352,41 @@ footer strong{color:var(--encre)}
           <tr>
             <th scope="col">Visite</th>
             <th scope="col" class="num">Prix de la visite,<br>facturé par AdomSAP</th>
-            <th scope="col" class="num">Après crédit d'impôt,<br>au plus tard l'été<br>de l'année suivante</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">2 heures<span class="sub">Sainte-Anne, Le Marin</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>145&nbsp;€</td>
-            <td class="num paye"><span class="etq">Après crédit d'impôt, au plus tard l'été de l'année suivante</span>85&nbsp;€</td>
+            <td class="num paye"><span class="etq">Prix de la visite</span>145&nbsp;€ TTC<span class="sub">142,02&nbsp;€ HT papiers<br>133,64&nbsp;€ HT informatique</span></td>
           </tr>
           <tr>
             <th scope="row">3 heures<span class="sub">Sainte-Anne, Le Marin</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>205&nbsp;€</td>
-            <td class="num paye"><span class="etq">Après crédit d'impôt, au plus tard l'été de l'année suivante</span>115&nbsp;€</td>
+            <td class="num paye"><span class="etq">Prix de la visite</span>205&nbsp;€ TTC<span class="sub">200,79&nbsp;€ HT papiers<br>188,94&nbsp;€ HT informatique</span></td>
           </tr>
           <tr>
             <th scope="row">3 heures<span class="sub">Rivière-Pilote, Le Vauclin, Sainte-Luce</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>225&nbsp;€</td>
-            <td class="num paye"><span class="etq">Après crédit d'impôt, au plus tard l'été de l'année suivante</span>135&nbsp;€</td>
+            <td class="num paye"><span class="etq">Prix de la visite</span>225&nbsp;€ TTC<span class="sub">220,37&nbsp;€ HT papiers<br>207,38&nbsp;€ HT informatique</span></td>
           </tr>
           <tr>
             <th scope="row">2 heures, un jour de passage<span class="sub">Rivière-Pilote, Le Vauclin, Sainte-Luce, le jour où nous passons déjà dans la commune</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>165&nbsp;€</td>
-            <td class="num paye"><span class="etq">Après crédit d'impôt, au plus tard l'été de l'année suivante</span>105&nbsp;€</td>
+            <td class="num paye"><span class="etq">Prix de la visite</span>165&nbsp;€ TTC<span class="sub">161,60&nbsp;€ HT papiers<br>152,08&nbsp;€ HT informatique</span></td>
           </tr>
           <tr>
-            <th scope="row">Coup de main solidaire<span class="sub">Jusqu'à 30 minutes chez la personne, déplacement compris, dans les cinq communes</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>30&nbsp;€</td>
-            <td class="num paye"><span class="etq">Après crédit d'impôt, au plus tard l'été de l'année suivante</span>15&nbsp;€</td>
+            <th scope="row">Coup de main solidaire<span class="sub">30&nbsp;€ les 30 minutes, même si c'est plus court&nbsp;; au-delà de 30 minutes, c'est une visite. Déplacement compris, dans les cinq communes</span></th>
+            <td class="num paye"><span class="etq">Prix de la visite</span>30&nbsp;€ TTC<span class="sub">29,38&nbsp;€ HT papiers<br>27,65&nbsp;€ HT informatique</span></td>
           </tr>
         </tbody>
       </table>
+    </div>
+    <div class="avantage">
+      <p style="margin:0">Avantage fiscal&nbsp;: reste à la charge de la personne après le crédit d'impôt, au plus tard l'été de l'année suivante.</p>
+      <ul>
+        <li>2 heures, Sainte-Anne ou Le Marin&nbsp;: 85&nbsp;€</li>
+        <li>3 heures, Sainte-Anne ou Le Marin&nbsp;: 115&nbsp;€</li>
+        <li>3 heures, Rivière-Pilote, Le Vauclin ou Sainte-Luce&nbsp;: 135&nbsp;€</li>
+        <li>2 heures un jour de passage&nbsp;: 105&nbsp;€</li>
+        <li>Coup de main solidaire&nbsp;: 15&nbsp;€</li>
+      </ul>
     </div>
     <div class="bloc bloc-fort">
       <h3>
@@ -386,9 +394,12 @@ footer strong{color:var(--encre)}
       </h3>
       <p>La personne <strong>règle le prix entier de la visite à AdomSAP, sur la facture qu'elle reçoit après la visite</strong> (envoyée dans les 8 jours, payable à réception&nbsp;; carte bancaire, virement, chèque à l'ordre d'AdomSAP ou CESU préfinancé). <strong>Jamais d'espèces</strong>, et rien à remettre à l'intervenant. Elle ne paie rien avant la visite.</p>
       <p>La moitié des heures lui revient <strong>ensuite</strong>, sous forme de crédit d'impôt de 50&nbsp;%&nbsp;: <strong>au plus tard l'été de l'année suivante</strong> (une visite réglée en 2027 est remboursée au plus tard à l'été 2028). Si elle est imposable, c'est une déduction de son impôt&nbsp;; si elle ne l'est pas, elle est remboursée, <strong>à condition de déclarer ces dépenses sur sa déclaration de revenus</strong>. AdomSAP lui remet chaque année une attestation fiscale qui sert de justificatif.</p>
-      <p><strong>Ne dites pas «&nbsp;ça ne lui coûtera que 85&nbsp;€&nbsp;».</strong> Elle reçoit une facture de 145&nbsp;€, elle la règle en entier, et 60&nbsp;€ lui reviennent au plus tard l'été de l'année suivante. C'est la seule formulation exacte, et c'est aussi celle qui évite une déception au moment de payer. Le chiffre de la dernière colonne est ce qui reste à sa charge <em>une fois le crédit d'impôt reçu</em>, jamais ce qu'elle paie à la facture.</p>
+      <p><strong>N'annoncez jamais le reste à charge comme le prix.</strong> Elle reçoit une facture de 145&nbsp;€ TTC (142,02&nbsp;€ HT pour les papiers, 133,64&nbsp;€ HT pour l'ordinateur) et la règle en entier. C'est la seule formulation exacte, et c'est aussi celle qui évite une déception au moment de payer.</p>
+      <p class="avantage">Avantage fiscal&nbsp;: sur cette visite, 60&nbsp;€ lui reviennent au plus tard l'été de l'année suivante. Le reste à charge, 85&nbsp;€, vaut <em>une fois le crédit d'impôt reçu</em>, jamais à la facture.</p>
       <p><strong>C'est le crédit d'impôt qui distingue cette offre.</strong> Tous les prestataires d'aide administrative ou informatique ne sont pas déclarés services à la personne&nbsp;: sans cette déclaration, le client ne récupère rien. À prix affiché comparable, la dépense réelle n'est donc pas la même.</p>
-      <p>Prix TTC, déplacement compris, coup de main solidaire inclus. Pas de frais de dossier. Le crédit d'impôt est de 50&nbsp;% des dépenses, dans la limite d'un plafond annuel de dépenses de services à la personne par foyer&nbsp;: 12 000&nbsp;€ dans le cas général, ce plafond pouvant être majoré dans certaines situations (par exemple un membre du foyer de plus de 65 ans), dont <strong>3 000&nbsp;€</strong> pour l'assistance informatique.</p>
+      <p>Prix TTC, déplacement compris, coup de main solidaire inclus. Pas de frais de dossier.</p>
+      <p>Détail du prix d'une visite&nbsp;: 60&nbsp;€ TTC de l'heure (58,77&nbsp;€ HT pour les papiers, 55,30&nbsp;€ HT pour l'informatique), plus le déplacement&nbsp;: 25&nbsp;€ TTC à Sainte-Anne et au Marin (24,49&nbsp;€ HT papiers, 23,04&nbsp;€ HT informatique), 45&nbsp;€ TTC à Rivière-Pilote, au Vauclin et à Sainte-Luce (44,07&nbsp;€ HT papiers, 41,47&nbsp;€ HT informatique). Le coup de main de 30 minutes à 30&nbsp;€ comprend le déplacement. Mode d'intervention «&nbsp;prestataire&nbsp;».</p>
+      <p>Le crédit d'impôt est de 50&nbsp;% des dépenses, dans la limite d'un plafond annuel de dépenses de services à la personne par foyer&nbsp;: 12 000&nbsp;€ dans le cas général, ce plafond pouvant être majoré dans certaines situations (par exemple un membre du foyer de plus de 65 ans), dont <strong>3 000&nbsp;€</strong> pour l'assistance informatique.</p>
     </div>
     <div class="bloc bloc-fort bloc-cadre">
       <h3>
@@ -397,7 +408,7 @@ footer strong{color:var(--encre)}
       <p><strong>Un devis écrit et gratuit est remis avant chaque visite.</strong> Il dit ce qui sera fait, le prix, le reste à charge, la commune et la date de la visite. La personne est libre de le refuser, sans frais.</p>
       <p><strong>Première visite 8 à 11 jours après l'accord sur le devis</strong> si la personne coche, elle-même, la case qui demande une visite avant la fin de ses 14 jours de rétractation&nbsp;; <strong>15 à 18 jours</strong> si elle ne la coche pas, au même prix. Les visites ont lieu le lundi et le jeudi.</p>
       <p>Elle dispose de 14 jours pour se rétracter, sans justification&nbsp;; le formulaire est joint au devis. Si elle a demandé une visite anticipée, elle ne peut plus se rétracter une fois la visite entièrement réalisée, et si elle se rétracte après son début, elle paie la part déjà réalisée.</p>
-      <p><strong>À Rivière-Pilote, au Vauclin et à Sainte-Luce</strong>, le devis propose un choix daté&nbsp;: 3 heures à 225&nbsp;€, ou 2 heures à 165&nbsp;€ le jour où nous passons dans la commune.</p>
+      <p><strong>À Rivière-Pilote, au Vauclin et à Sainte-Luce</strong>, le devis propose un choix daté&nbsp;: 3 heures à 225&nbsp;€ TTC (220,37&nbsp;€ HT pour les papiers, 207,38&nbsp;€ HT pour l'ordinateur), ou 2 heures à 165&nbsp;€ TTC (161,60&nbsp;€ HT pour les papiers, 152,08&nbsp;€ HT pour l'ordinateur) le jour où nous passons dans la commune.</p>
       <p>Ces conditions figurent en toutes lettres sur la page destinée aux particuliers&nbsp;: la personne n'a pas à vous croire sur parole ni à vous les demander.</p>
     </div>
   </section>
@@ -425,7 +436,8 @@ footer strong{color:var(--encre)}
       <p>
         <strong>Si vous cherchez quoi dire à la personne&nbsp;:</strong>
       </p>
-      <p>«&nbsp;Il existe quelqu'un qui se déplace chez vous pour vos papiers ou pour votre ordinateur. C'est payant&nbsp;: à Sainte-Anne ou au Marin, une visite de 2 heures coûte 145&nbsp;€, que vous réglez à AdomSAP sur la facture reçue après la visite. La moitié des heures, 60&nbsp;€, vous revient en crédit d'impôt, au plus tard l'été de l'année suivante, même si vous ne payez pas d'impôts, si vous déclarez ces dépenses. Le devis est gratuit et écrit avant la visite. Vous pouvez appeler le lundi ou le jeudi, de 8&nbsp;h à 18&nbsp;h, en parler, et décider après. Les autres jours, laissez un message, nous vous rappelons.&nbsp;»</p>
+      <p>«&nbsp;Il existe quelqu'un qui se déplace chez vous pour vos papiers ou pour votre ordinateur. C'est payant&nbsp;: à Sainte-Anne ou au Marin, une visite de 2 heures coûte 145&nbsp;€ TTC, que vous réglez à AdomSAP sur la facture reçue après la visite. Le devis est gratuit et écrit avant la visite. Vous pouvez appeler le lundi ou le jeudi, de 8&nbsp;h à 18&nbsp;h, en parler, et décider après. Les autres jours, laissez un message, nous vous rappelons.&nbsp;»</p>
+      <p class="avantage">À dire ensuite, à part&nbsp;: «&nbsp;La moitié des heures, 60&nbsp;€, vous revient en crédit d'impôt, au plus tard l'été de l'année suivante, même si vous ne payez pas d'impôts, si vous déclarez ces dépenses.&nbsp;»</p>
       <p>Phrase pensée pour être lue à voix haute, ou notée sur un papier que la personne emporte. À Rivière-Pilote, au Vauclin et à Sainte-Luce, les prix sont différents&nbsp;: voir le tableau plus haut.</p>
     </div>
   </section>

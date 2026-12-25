@@ -406,28 +406,63 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   .marque-filet i,.marque-filet b,ul.liste li::before{background:CanvasText!important}
 }
 
-/* Bouton WhatsApp. Sous 75rem : dans une barre opaque, jamais pose sur un prix. Au-dela : dans la marge. */
-.wa-barre{
-  position:fixed;left:0;right:0;bottom:0;z-index:10;
-  display:flex;justify-content:flex-end;
-  padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom,0px));
-  background:#FFFFFF;border-top:1px solid var(--encre);
-}
+/* Bouton WhatsApp : pastille ronde et bulle d'invitation. Sous 80rem, la bulle se replie seule. */
 .wa-bouton{
-  display:inline-flex;align-items:center;gap:.625rem;
-  min-height:3.25rem;padding:.25rem 1.25rem;
-  background:#25D366;color:#12233D;border:2px solid #12233D;border-radius:2rem;
-  font-size:1.25rem;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;
+  position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:10;
+  display:block;width:3.5rem;height:3.5rem;color:#12233D;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  animation:wa-arrivee .35s ease-out .4s both;
 }
-.wa-bouton svg{width:1.75rem;height:1.75rem;flex:0 0 auto;fill:currentColor}
-@media screen and (max-width:74.99rem){
+.wa-bouton:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:50%}
+.wa-pastille{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  border-radius:50%;background:#1FA855;color:#FFFFFF;
+  box-shadow:0 2px 6px rgba(18,35,61,.2),0 6px 18px rgba(18,35,61,.22);
+  transition:transform .18s ease,background-color .18s ease;
+}
+.wa-pastille svg{display:block;width:2rem;height:2rem;fill:currentColor}
+.wa-bulle{
+  position:absolute;right:calc(100% + .75rem);top:50%;
+  padding:.625rem 1rem;border-radius:1.125rem;background:#FFFFFF;
+  box-shadow:0 1px 3px rgba(18,35,61,.18),0 6px 20px rgba(18,35,61,.18);
+  font-size:1.0625rem;line-height:1.35;white-space:nowrap;
+  transform:translateY(-50%);
+  animation:wa-bulle-entre .3s ease-out 1.2s both;
+}
+.wa-bulle::after{
+  content:"";position:absolute;right:-.3rem;top:calc(50% - .375rem);
+  width:.75rem;height:.75rem;background:#FFFFFF;transform:rotate(45deg);
+}
+.wa-bulle strong{display:block}
+.wa-bouton:active .wa-pastille{transform:scale(.93);background:#198A46}
+@media (hover:hover){
+  .wa-bouton:hover .wa-pastille{transform:scale(1.07);background:#198A46}
+  .wa-bouton:hover .wa-bulle{opacity:1!important;visibility:visible!important}
+}
+.wa-bouton:focus-visible .wa-bulle{opacity:1!important;visibility:visible!important}
+@keyframes wa-arrivee{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-bulle-entre{from{opacity:0}to{opacity:1}}
+@keyframes wa-bulle-passe{
+  0%{opacity:0;visibility:hidden}
+  4%,95%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden}
+}
+@media screen and (max-width:79.99rem){
   html{scroll-padding-bottom:5rem}
-  body{padding-bottom:calc(4.375rem + env(safe-area-inset-bottom,0px))}
+  .wa-bulle{animation:wa-bulle-passe 9s linear 1.2s both}
 }
-@media screen and (min-width:75rem){
-  .wa-barre{left:auto;right:1rem;bottom:1.5rem;padding:0;background:none;border:0}
+@media (prefers-reduced-motion:reduce){
+  .wa-bouton,.wa-bulle{animation:none}
+  .wa-pastille{transition:none}
+  .wa-bouton:hover .wa-pastille,.wa-bouton:active .wa-pastille{transform:none}
 }
-@media print{.wa-barre{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:79.99rem){
+  .wa-bulle{opacity:0;visibility:hidden}
+}
+@media (forced-colors:active){
+  .wa-pastille,.wa-bulle{border:2px solid CanvasText}
+}
+@media print{.wa-bouton{display:none}}
 </style>
 </head>
 <body>
@@ -733,6 +768,6 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
   </div>
 </footer>
-<div class="wa-barre"><a class="wa-bouton" href="https://wa.me/596696884814" aria-label="WhatsApp, nous écrire"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp</span></a></div>
+<a class="wa-bouton" href="https://wa.me/596696884814" aria-label="Une question&nbsp;? Écrivez-nous sur WhatsApp"><span class="wa-bulle">Une question&nbsp;? <strong>Écrivez-nous</strong></span><span class="wa-pastille"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span></a>
 </body>
 </html>

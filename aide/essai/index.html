@@ -96,7 +96,8 @@
 </script>
 <style>
 
-/* Maquette v1 (26/12/2026). L'idée : on entre dans une maison du sud, le matin.
+/* Maquette v2 (26/12/2026) : v1 + le vrai portrait de l'intervenant + « Appeler » en haut sur téléphone.
+   L'idée reste : on entre dans une maison du sud, le matin.
    Soleil à travers les persiennes, façades peintes, pignon de case autour des photos. */
 :root{
   color-scheme: only light;
@@ -173,6 +174,8 @@ section{padding:4.5rem 0 0}
 .accroche{padding-bottom:6rem}
 .entete .case figcaption{color:var(--encre-forte)}
 .marque{font-size:1.125rem;font-weight:700;letter-spacing:.02em;color:var(--encre-forte);line-height:1.35;margin:0 0 2rem}
+/* « Appeler » en haut : téléphone et tablette seulement, sur la même rangée que la marque. */
+.appel-haut{display:none}
 .souligne{
   white-space:nowrap;
   text-decoration:underline;text-decoration-color:var(--brique);
@@ -238,9 +241,17 @@ thead th{font-size:1.0625rem;font-weight:600;line-height:1.4;padding:0 0 .625rem
 /* Nous joindre : une bande d'eau claire sur toute la largeur. */
 .joindre{margin-top:5rem;padding:0;background:var(--lagon-clair)}
 .joindre .page{padding-top:3.5rem;padding-bottom:3.75rem}
-.contact{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem;align-items:center}
+.contact{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4rem;align-items:start}
 .ecrire > p{font-size:1.4375rem;line-height:1.5;color:var(--encre-forte)}
-.quand{border-left:8px solid var(--lagon);padding-left:2rem}
+.quand{border-left:8px solid var(--lagon);padding-left:1.5rem;margin-top:2rem}
+/* Le vrai portrait : un tirage posé droit, sans toit de case, pour ne pas le confondre
+   avec les images générées. 240 px affichés pour 533 px de fichier : net sur écran dense. */
+.portrait{margin:0 0 1.5rem}
+.portrait img{
+  display:block;width:256px;height:304px;object-fit:cover;object-position:18% 0;
+  border:8px solid var(--papier);box-shadow:12px 12px 0 var(--soleil);background:var(--brique);
+}
+.portrait figcaption{margin-top:1.5rem;font-size:1.0625rem;line-height:1.45;color:var(--encre-forte)}
 .tel{
   display:flex;align-items:center;justify-content:center;
   background:var(--marine);color:var(--sur-marine);
@@ -294,6 +305,14 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   .entete .page{display:block;padding-top:2.25rem}
   .accroche{padding-bottom:2rem}
   .entete::before{bottom:7rem}
+  .haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+  .haut .marque{margin:0}
+  .appel-haut{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    min-height:3.5rem;padding:0 1.25rem;border-radius:2px;
+    background:var(--marine);color:var(--sur-marine);
+    font-size:1.25rem;font-weight:700;line-height:1.2;text-decoration:none;
+  }
   .case{max-width:26rem;margin:0 auto}
   .credit,.contact,.deroule,.limites{grid-template-columns:minmax(0,1fr)}
   .panneau-offres{border-right:3px solid var(--lagon);border-bottom:0}
@@ -307,9 +326,10 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   h2{font-size:1.875rem;margin-bottom:1.25rem}
   h3{font-size:1.375rem}
   section{padding-top:3.25rem}
-  .entete .page{padding-top:.875rem}
+  .entete .page{padding-top:.75rem}
   .entete::before{bottom:6rem;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 2.5rem))}
-  .marque{margin-bottom:1rem;font-size:1.0625rem}
+  .haut{margin-bottom:.625rem}
+  .marque{font-size:1.0625rem}
   .chapeau{font-size:1.25rem;line-height:1.5}
   .accroche{padding-bottom:.75rem}
   .lumiere{left:18%;width:19rem;height:30rem}
@@ -370,7 +390,7 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   @page{size:A4;margin:15mm}
   body{font-size:12.5pt;line-height:1.5;background:#FFFFFF;color:#1B365D}
   .page,.joindre .page,footer .page{max-width:none;padding:0}
-  .lumiere,.facades,.case,.entete::before{display:none}
+  .lumiere,.facades,.case,.entete::before,.appel-haut{display:none}
   .entete .page,.credit,.contact,.deroule,.limites{display:block;padding:0}
   .accroche{padding:0}
   section,.joindre{padding:0;margin-top:18pt;background:#FFFFFF}
@@ -379,6 +399,8 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   .panneau-prix,.avantage{border:2pt solid #1B365D;padding:10pt;background:#FFFFFF}
   .panneau-communes,.panneau-communes *,.avantage{color:#12233D!important}
   .tel{font-size:20pt;min-height:0;padding:8pt;border:2pt solid #1B365D;color:#12233D;background:#FFFFFF}
+  .portrait{margin-top:12pt;break-inside:avoid}
+  .portrait img{width:32mm;height:38mm;border:0;box-shadow:none}
   .num,.etape:nth-child(n) .num{background:#FFFFFF;color:#12233D;border:2pt solid #1B365D;transform:none}
   footer{font-size:11pt;margin-top:22pt}
   .panneau-prix,.contact,.etape{break-inside:avoid}
@@ -386,7 +408,7 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   a.lien-texte{text-decoration:none}
 }
 @media (forced-colors: active){
-  .panneau-prix,.avantage,.tel,.num{border:2px solid CanvasText!important}
+  .panneau-prix,.avantage,.tel,.appel-haut,.num{border:2px solid CanvasText!important}
 }
 
 /* Bouton WhatsApp : pastille ronde et bulle d'invitation. Sous 80rem, la bulle se replie seule. */
@@ -456,7 +478,10 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   <div class="lumiere" aria-hidden="true"><i></i><i></i></div>
   <div class="page">
     <div class="accroche">
-      <p class="marque">Assistance à domicile · Sud de la Martinique</p>
+      <div class="haut">
+        <p class="marque">Assistance à domicile · Sud de la Martinique</p>
+        <a class="appel-haut" href="tel:+596696884814" aria-label="Appeler le 06 96 88 48 14">Appeler</a>
+      </div>
       <h1>On vient <span class="souligne">chez vous</span>, pour vos papiers et pour l'informatique.</h1>
       <p class="chapeau"><strong>Téléphone, tablette, ordinateur, imprimante, box&nbsp;:</strong> on installe et on vous apprend à vous en servir. <strong>Courriers, formulaires, démarches en ligne&nbsp;:</strong> on les fait avec vous.</p>
     </div>
@@ -548,10 +573,16 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
           <p>Dites-nous ce qui vous embête, avec vos mots. Vos enfants peuvent aussi nous écrire pour vous.</p>
           <a class="tel" href="https://wa.me/596696884814"><span>WhatsApp&nbsp;: <span class="insec">06 96 88 48 14</span></span></a>
           <a class="tel" href="tel:+596696884814"><span>Appeler&nbsp;: <span class="insec">06 96 88 48 14</span></span></a>
+          <div class="quand">
+            <p><strong>On vient chez vous le lundi ou le jeudi matin.</strong></p>
+            <p>Au téléphone, le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h. Sinon, laissez un message, nous vous rappelons dès que possible.</p>
+          </div>
         </div>
-        <div class="quand">
-          <p><strong>On vient chez vous le lundi ou le jeudi matin.</strong></p>
-          <p>Au téléphone, le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h. Sinon, laissez un message, nous vous rappelons dès que possible.</p>
+        <div class="qui">
+          <figure class="portrait">
+            <img src="photos/nathanael-640.jpg" width="640" height="640" loading="lazy" alt="Portrait de Nathanaël Anglio, souriant, en pull noir.">
+            <figcaption>Photo réelle de Nathanaël Anglio.</figcaption>
+          </figure>
           <p><strong>C'est Nathanaël Anglio qui vient chez vous</strong>, partenaire indépendant de la coopérative AdomSAP, organisme de services à la personne déclaré.</p>
         </div>
       </div>
@@ -615,7 +646,7 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
     <p><strong>Changer d'avis&nbsp;:</strong> vous avez 14 jours à partir de votre accord, sans donner de raison (articles L.221-18 et suivants du code de la consommation). Un message clair suffit&nbsp;; un formulaire est joint au message que vous recevez avant votre accord. Si vous demandez la visite avant la fin de ces 14 jours, vous ne pouvez plus changer d'avis une fois la visite entièrement faite&nbsp;; si vous changez d'avis après son début, vous payez seulement la part déjà faite. Vous pouvez aussi attendre la fin des 14 jours, au même prix.</p>
     <p><strong>Un problème&nbsp;?</strong> Écrivez d'abord à AdomSAP. Sans solution, vous pouvez saisir gratuitement le médiateur de la consommation, dans l'année qui suit votre réclamation&nbsp;: Médiation Solution, 222 chemin de la Bergerie, 01800 Saint-Jean-de-Niost, téléphone <span class="insec">04 82 53 93 06</span>, <a class="lien-texte" href="https://sasmediationsolution-conso.fr" rel="noopener"><span class="insec">sasmediationsolution-</span><wbr><span class="insec">conso.fr</span></a>.</p>
     <p><strong>Un ancien document avec un autre prix&nbsp;?</strong> Dites-le dès le premier échange&nbsp;: dans nos cinq communes, nous appliquons son prix une fois.</p>
-    <p class="credit-images">Images d'illustration générées par intelligence artificielle&nbsp;: les personnes et les lieux représentés n'existent pas.</p>
+    <p class="credit-images">Images d'illustration générées par intelligence artificielle&nbsp;: les personnes et les lieux représentés n'existent pas. Seul le portrait de Nathanaël Anglio est une vraie photo.</p>
     <p><a class="lien-texte" href="/mentions-legales/">Mentions légales</a></p>
   </div>
 </footer>

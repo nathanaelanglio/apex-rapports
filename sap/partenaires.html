@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Fiche d'orientation — assistance à domicile, papiers et informatique</title>
+<title>Fiche d'orientation : assistance à domicile, papiers et informatique</title>
 <meta name="description" content="Fiche à l'usage des agents d'accueil et des professionnels qui orientent : dans quelles communes nous venons, qui adresser, qui ne pas adresser, ce que la personne paie, et ce qui se passe après.">
 <style>
 
@@ -17,7 +17,6 @@
   --papier:#FFFFFF;
   --bloc:#F4F5F8;
   --filet:#C3CBD8;
-  --photo-attente:#E4E8EF;
 }
 *{box-sizing:border-box}
 html{font-size:100%;-webkit-text-size-adjust:100%}
@@ -33,7 +32,6 @@ body{
   overflow-wrap:break-word;
 }
 .page{max-width:48rem;margin:0 auto;padding:0 1.25rem 4rem}
-.prose{max-width:38rem}
 p{margin:0 0 1rem}
 strong{font-weight:700;color:var(--encre-forte)}
 a{color:var(--encre-forte)}
@@ -71,15 +69,6 @@ section{margin-top:2.75rem;padding-top:2rem;border-top:1px solid var(--filet)}
   margin-bottom:.625rem;
 }
 .usage p:last-child{margin:0}
-
-.banniere{margin:1.75rem 0 0;padding:0;background:var(--photo-attente);border-radius:2px;overflow:hidden}
-.banniere img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%}
-
-.identite{
-  border:1px solid var(--encre);border-top:4px solid var(--encre);
-  border-radius:2px;padding:1.25rem 1.5rem;margin-top:1.75rem;
-}
-.identite p:last-child{margin:0}
 
 .bloc{border:1px solid var(--encre);border-radius:2px;padding:1.25rem 1.5rem;margin-top:1.25rem;background:var(--papier)}
 .bloc-fort{border-left-width:6px}
@@ -122,29 +111,7 @@ tbody th{font-weight:700;color:var(--encre-forte)}
 td.paye{font-weight:700;font-size:1.1875rem;color:var(--encre-forte)}
 .etq{display:none}
 .avantage{font-size:.9375rem;line-height:1.5;font-weight:400;color:var(--gris)}
-.avantage ul{margin:.25rem 0 0;padding-left:1.25rem}
 div.avantage{margin:.875rem 0 1.25rem}
-.aditer p.avantage{font-size:.9375rem;color:var(--gris);margin:0 0 .75rem}
-
-.etapes{list-style:none;margin:1.25rem 0 0;padding:0;counter-reset:e}
-.etapes li{
-  counter-increment:e;
-  position:relative;
-  padding-left:3.5rem;
-  margin-bottom:1.25rem;
-  min-height:2.5rem;
-}
-.etapes li:last-child{margin-bottom:0}
-.etapes li::before{
-  content:counter(e);
-  position:absolute;left:0;top:0;
-  width:2.5rem;height:2.5rem;
-  border:2px solid var(--encre);border-radius:2px;
-  background:var(--papier);
-  font-size:1.25rem;font-weight:700;line-height:2.25rem;
-  text-align:center;
-  color:var(--encre-forte);
-}
 
 .aditer{
   border-left:6px solid var(--encre);
@@ -190,8 +157,7 @@ footer strong{color:var(--encre)}
   h2{font-size:1.375rem}
   section{margin-top:2.25rem;padding-top:1.75rem}
   .chapeau,.aditer{font-size:1.1875rem}
-  .bloc,.contact,.identite,.usage,.aditer{padding:1.125rem}
-  .banniere img{aspect-ratio:3/2}
+  .bloc,.contact,.usage,.aditer{padding:1.125rem}
   .tab-enveloppe{border:0;overflow:visible}
   table{width:100%}
   thead{display:none}
@@ -212,47 +178,102 @@ footer strong{color:var(--encre)}
   .tel{font-size:1.375rem;padding:.875rem .5rem}
 }
 @media (forced-colors:active){
-  .usage,.identite,.bloc,.contact,.tel,.aditer{border:2px solid CanvasText!important}
+  .usage,.bloc,.contact,.tel,.aditer{border:2px solid CanvasText!important}
   .filet i,.filet b{background:CanvasText!important}
 }
 @media print{
-  @page{size:A4;margin:15mm}
-  body{font-size:11.5pt;line-height:1.5;color:#1B365D}
+  @page{size:A4;margin:12mm 14mm}
+  body{font-size:11.5pt;line-height:1.4;color:#1B365D}
   .page{max-width:none;padding:0}
-  section{margin-top:14pt;padding-top:10pt}
-  h1{font-size:20pt;margin-top:6pt}
-  h2{font-size:15pt}
-  h3{font-size:12.5pt}
-  .chapeau{font-size:12.5pt}
-  .eyebrow{font-size:11pt;margin-top:8pt}
-  .usage .titre{font-size:13pt}
-  .identite{font-size:11pt}
-  .banniere{break-inside:avoid;margin:10pt 0 0}
-  .banniere img{max-height:70mm}
+  section{margin-top:10pt;padding-top:8pt}
+  h1{font-size:18.5pt;margin:3pt 0 5pt;max-width:none}
+  h2{font-size:15pt;margin-bottom:6pt}
+  h3{font-size:12.5pt;margin-bottom:4pt}
+  h2,h3{break-after:avoid}
+  .chapeau{font-size:12.5pt;line-height:1.4;max-width:none;margin-bottom:0}
+  .eyebrow{font-size:11pt;margin-top:6pt}
+  .usage{margin-top:8pt}
+  .usage .titre{font-size:13pt;margin-bottom:4pt}
+  .usage,.bloc,.contact,.aditer{padding:7pt 12pt}
+  .bloc,.aditer{margin-top:8pt}
+  p{margin-bottom:6pt}
+  ul.liste li{margin-bottom:3.5pt}
   th,td{font-size:11pt;padding:4pt 5pt;border-bottom:1px solid #1B365D}
   thead th{font-size:10.5pt;background:transparent}
   td.paye{font-size:12pt}
   .sub{font-size:10.5pt}
-  .aditer{font-size:12pt;background:transparent;border-left:4pt solid #1B365D}
+  .aditer{font-size:12pt;line-height:1.4;background:transparent;border-left:4pt solid #1B365D}
+  .aditer p{margin-bottom:4pt}
   .aditer p:last-child{font-size:11pt}
   .usage,.bloc-cadre{background:transparent}
-  .etapes li::before{font-size:13pt;line-height:1.9rem;width:2.1rem;height:2.1rem}
-  .etapes li{padding-left:3rem}
-  .tel{font-size:18pt;border-width:2pt;min-height:0;padding:7pt;background:transparent;color:#12233D}
+  .saut{break-before:page;margin-top:0;border-top:0;padding-top:0}
+  .tel{font-size:16pt;border-width:2pt;min-height:0;padding:5pt;margin:0 0 7pt;background:transparent;color:#12233D}
   .mail{font-size:11.5pt}
-  footer{font-size:10.5pt;margin-top:16pt}
+  footer{font-size:10.5pt;line-height:1.5;margin-top:16pt;padding-top:10pt}
   .tab-enveloppe{overflow:visible;border:1px solid #1B365D}
-  table{width:100%}
-  thead{display:table-header-group}
-  tbody{display:table-row-group}
-  tr{display:table-row;border:0;padding:0;margin:0}
-  th,td{display:table-cell}
-  th.num,td.num{text-align:right;white-space:nowrap}
-  .etq{display:none}
-  .usage,.identite,.bloc,.contact,.aditer,.tab-enveloppe{break-inside:avoid}
-  tr,.etapes li{break-inside:avoid}
+  .usage,.bloc,.contact,.aditer,.tab-enveloppe,.deux{break-inside:avoid}
+  tr,footer p{break-inside:avoid}
+  div.avantage{break-before:avoid}
   a{color:#1B365D;text-decoration:none}
 }
+
+/* Bouton WhatsApp : pastille ronde et bulle d'invitation. Sous 80rem, la bulle se replie seule. */
+.wa-bouton{
+  position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:10;
+  display:block;width:3.5rem;height:3.5rem;color:#12233D;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  animation:wa-arrivee .35s ease-out .4s both;
+}
+.wa-bouton:focus-visible{outline:3px solid #12233D;outline-offset:3px;border-radius:50%}
+.wa-pastille{
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  border-radius:50%;background:#1FA855;color:#FFFFFF;
+  box-shadow:0 2px 6px rgba(18,35,61,.2),0 6px 18px rgba(18,35,61,.22);
+  transition:transform .18s ease,background-color .18s ease;
+}
+.wa-pastille svg{display:block;width:2rem;height:2rem;fill:currentColor}
+.wa-bulle{
+  position:absolute;right:calc(100% + .75rem);top:50%;
+  padding:.625rem 1rem;border-radius:1.125rem;background:#FFFFFF;
+  box-shadow:0 1px 3px rgba(18,35,61,.18),0 6px 20px rgba(18,35,61,.18);
+  font-size:1.0625rem;line-height:1.35;white-space:nowrap;
+  transform:translateY(-50%);
+  animation:wa-bulle-entre .3s ease-out 1.2s both;
+}
+.wa-bulle::after{
+  content:"";position:absolute;right:-.3rem;top:calc(50% - .375rem);
+  width:.75rem;height:.75rem;background:#FFFFFF;transform:rotate(45deg);
+}
+.wa-bulle strong{display:block}
+.wa-bouton:active .wa-pastille{transform:scale(.93);background:#198A46}
+@media (hover:hover){
+  .wa-bouton:hover .wa-pastille{transform:scale(1.07);background:#198A46}
+  .wa-bouton:hover .wa-bulle{opacity:1!important;visibility:visible!important}
+}
+.wa-bouton:focus-visible .wa-bulle{opacity:1!important;visibility:visible!important}
+@keyframes wa-arrivee{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes wa-bulle-entre{from{opacity:0}to{opacity:1}}
+@keyframes wa-bulle-passe{
+  0%{opacity:0;visibility:hidden}
+  4%,95%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden}
+}
+@media screen and (max-width:79.99rem){
+  html{scroll-padding-bottom:5rem}
+  .wa-bulle{animation:wa-bulle-passe 9s linear 1.2s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .wa-bouton,.wa-bulle{animation:none}
+  .wa-pastille{transition:none}
+  .wa-bouton:hover .wa-pastille,.wa-bouton:active .wa-pastille{transform:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:79.99rem){
+  .wa-bulle{opacity:0;visibility:hidden}
+}
+@media (forced-colors:active){
+  .wa-pastille,.wa-bulle{border:2px solid CanvasText}
+}
+@media print{.wa-bouton{display:none}}
 </style>
 </head>
 <body>
@@ -261,29 +282,27 @@ footer strong{color:var(--encre)}
 
   <p class="eyebrow">Fiche d'orientation · Sud de la Martinique, cinq communes</p>
   <h1>Assistance administrative et informatique à domicile</h1>
-  <p class="chapeau">Un intervenant se déplace chez la personne, à sa table, pour ses papiers ou pour son matériel informatique. Service à la personne déclaré&nbsp;: la personne reçoit une facture d'AdomSAP après la visite, et la moitié des heures lui revient ensuite, en crédit d'impôt.</p>
+  <p class="chapeau">Nathanaël Anglio se déplace chez la personne, pour ses papiers et pour l'informatique (téléphone, tablette, ordinateur, imprimante, box).</p>
 
   <div class="usage">
     <span class="titre">
       Fiche à l'usage des professionnels qui orientent
     </span>
-    <p>Elle est faite pour un agent d'accueil, un travailleur social, un pharmacien, un responsable de résidence ou une association d'aidants. Elle dit <strong>dans quelles communes nous venons</strong>, qui nous adresser et, surtout, <strong>qui ne pas nous adresser</strong>.</p>
-    <p><strong>Ne pas la remettre au public&nbsp;:</strong> le document destiné aux particuliers est la page «&nbsp;On vient chez vous, pour vos papiers ou pour votre ordinateur&nbsp;» (apexautomation.fr/aide), qui porte les mêmes tarifs, écrits pour être lus par la personne elle-même.</p>
-    <p><strong>Version de décembre 2026.</strong> Elle remplace toute fiche ou tout flyer antérieur&nbsp;: si vous en avez un en main, ses tarifs et sa zone ne sont plus à jour.</p>
-    <p><strong>Si une personne arrive avec une ancienne fiche ou un ancien flyer</strong>&nbsp;: dites-lui d'appeler. Sa première visite sera facturée au prix annoncé sur ce document, une seule fois, et le devis lui écrira, avant son accord, le prix de ses visites suivantes. Si elle habite hors des cinq communes citées plus bas, l'ancien prix n'ouvre pas la zone&nbsp;: nous ne pouvons pas venir chez elle.</p>
-  </div>
-
-  <div class="identite">
-    <p><strong>Intervenant&nbsp;:</strong> Nathanaël Anglio, assistant administratif et informatique à domicile, partenaire indépendant de la coopérative AdomSAP.</p>
-    <p><strong>Prestataire légal, qui facture et délivre l'attestation fiscale&nbsp;:</strong> la coopérative <strong>AdomSAP</strong> — société par actions simplifiée coopérative à capital variable, RCS Lyon 944 666 189, 13 quai du Commerce, 69009 Lyon. Organisme de services à la personne <strong>déclaré sous le n°&nbsp;SAP944666189</strong> depuis le 23/05/2025. Pour le vérifier&nbsp;: annuaire public des services à la personne (NOVA), nova.entreprises.gouv.fr/nc/annuaire, onglet «&nbsp;Par siren&nbsp;», saisir 944 666 189.</p>
-    <p><strong>Ce que nous ne vous demandons pas&nbsp;:</strong> aucune exclusivité, aucune convention, aucune commission d'apport ni contrepartie d'aucune sorte. Orienter quelqu'un vers nous ne vous engage à rien et ne nous lie à votre structure d'aucune façon.</p>
+    <p><strong>Ne pas la remettre au public.</strong> Pour la personne elle-même, la page est apexautomation.fr/aide.</p>
+    <p><strong>Version du 25 décembre 2026.</strong> Elle remplace toute fiche ou tout flyer antérieur. Si une personne arrive avec un ancien document, elle nous le dit dès le premier échange&nbsp;: dans nos cinq communes, nous appliquons son prix une fois.</p>
   </div>
 
   <section>
     <h2>D'abord, la commune</h2>
     <div class="bloc bloc-fort bloc-cadre">
-      <p><strong>Nous venons à Sainte-Anne, au Marin, à Rivière-Pilote, au Vauclin et à Sainte-Luce.</strong> La commune entière est desservie, quartier compris&nbsp;: ce sont les cinq communes dont le bourg est à 30 minutes de route au plus de notre point de départ.</p>
-      <p><strong>Nous ne venons pas, pour l'instant, dans les autres communes de l'Espace Sud</strong> (la déclaration d'AdomSAP couvre le Territoire de l'Espace Sud, mais notre zone d'intervention est plus étroite). Avant d'orienter quelqu'un, vérifiez sa commune&nbsp;: une personne qui habite ailleurs recevrait une réponse écrite lui disant que nous ne pouvons pas venir, et la renvoyant vers l'annuaire public des services à la personne.</p>
+      <p><strong>Nous venons à Sainte-Anne, au Marin, à Rivière-Pilote, au Vauclin et à Sainte-Luce</strong>, le lundi ou le jeudi matin. Pour l'instant, nous ne venons pas dans les autres communes&nbsp;: l'annuaire public des services à la personne (nova.entreprises.gouv.fr/nc/annuaire) permet de chercher un autre organisme.</p>
+    </div>
+    <div class="aditer">
+      <p>
+        <strong>Quoi dire à la personne&nbsp;:</strong>
+      </p>
+      <p>«&nbsp;Quelqu'un peut venir chez vous pour vos papiers, votre téléphone, votre tablette ou votre ordinateur. C'est 85&nbsp;€ en tout à Sainte-Anne et au Marin, 95&nbsp;€ à Rivière-Pilote, au Vauclin et à Sainte-Luce. Pour un simple courrier, c'est 40&nbsp;€. Vous payez après la visite, sur facture. Écrivez sur WhatsApp ou appelez le <span class="insec">06 96 88 48 14</span>.&nbsp;»</p>
+      <p class="avantage">À dire ensuite, à part&nbsp;: «&nbsp;La moitié peut vous revenir en crédit d'impôt, sous conditions, au plus tard l'été de l'année suivante.&nbsp;»</p>
     </div>
   </section>
 
@@ -293,15 +312,14 @@ footer strong{color:var(--encre)}
       <div>
         <div class="bloc">
           <h3>
-            Les papiers
+            L'administratif
           </h3>
           <ul class="liste">
-            <li>Une personne qui ne parvient pas à créer ou retrouver un accès en ligne&nbsp;: CAF, CGSS, Ameli, impots.gouv, France Travail</li>
-            <li>Un dossier à monter&nbsp;: retraite, réversion, MDPH, APA, logement social</li>
-            <li>Une déclaration de revenus à préparer</li>
-            <li>Un courrier reçu que la personne ne comprend pas</li>
-            <li>Des papiers accumulés, à trier et à classer</li>
-            <li>Quelqu'un qui a besoin de <strong>temps et de calme chez lui</strong> plutôt que d'un créneau de vingt minutes au guichet</li>
+            <li>Un courrier que la personne ne comprend pas</li>
+            <li>Un formulaire ou une démarche en ligne&nbsp;: CAF, CGSS, Ameli, impôts, France Travail</li>
+            <li>Une déclaration de revenus à remplir</li>
+            <li>Des papiers à trier et à classer</li>
+            <li>Sur devis&nbsp;: retraite, réversion, MDPH, APA, logement social, démarches après un décès</li>
           </ul>
         </div>
       </div>
@@ -311,36 +329,27 @@ footer strong{color:var(--encre)}
             L'informatique
           </h3>
           <ul class="liste">
-            <li>Un ordinateur, une tablette, un smartphone neufs à mettre en service</li>
-            <li>Une imprimante ou un scanner à installer</li>
-            <li>Une box internet à raccorder, le wifi à régler</li>
-            <li>Les photos et les documents d'un ancien appareil qui fonctionne à transférer vers un nouveau</li>
-            <li>Quelqu'un qui veut apprendre&nbsp;: messagerie, smartphone, visioconférence, site administratif</li>
-            <li>Un mot de passe à choisir (la personne le saisit et le note elle-même), une sauvegarde à mettre en place, un courriel frauduleux à reconnaître</li>
+            <li>Un téléphone ou une tablette à mettre en service</li>
+            <li>Une imprimante à installer, une box à raccorder, le wifi à régler</li>
+            <li>Apprendre à se servir de son téléphone, de sa messagerie, des appels vidéo</li>
+            <li>Sur devis&nbsp;: un ordinateur neuf à préparer en entier, des photos à transférer, plusieurs appareils</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="bloc">
-      <p><strong>Une visite, une seule aide&nbsp;: les papiers, ou l'informatique.</strong> Une personne qui a besoin des deux aura deux visites, chacune avec son devis gratuit.</p>
-    </div>
   </section>
 
-  <section>
+  <section class="saut">
     <h2>
       Qui ne pas nous adresser
     </h2>
     <div class="bloc bloc-fort bloc-cadre">
-      <p>Cette liste vaut autant que la précédente. Une orientation qui n'aboutit pas coûte à la personne un déplacement, du temps et de la confiance, et elle vous revient.</p>
       <ul class="liste barre">
-        <li><strong>Une personne qui habite hors des cinq communes</strong> citées plus haut.</li>
-        <li><strong>Un appareil qui ne fonctionne pas ou plus, ou qui est lent&nbsp;:</strong> panne, ordinateur qui plante, connexion coupée, imprimante muette, mise à jour bloquée. Nous ne remettons pas en état un appareil, même quand la demande porte un autre nom. La personne doit être orientée vers un professionnel du matériel informatique.</li>
-        <li><strong>Toute aide portant sur la personne elle-même.</strong> Nous n'intervenons que sur les papiers et sur le matériel, jamais sur la personne. Ces prestations relèvent d'un régime distinct que nous n'avons pas&nbsp;: un service d'aide à domicile y répondra, pas nous.</li>
-        <li><strong>Un besoin de conseil juridique ou fiscal</strong>&nbsp;: un choix à trancher, un arbitrage, un recours à rédiger. Nous assistons, nous ne conseillons pas.</li>
-        <li><strong>Titre de séjour, naturalisation, recours devant un tribunal</strong>&nbsp;: ces démarches relèvent d'un avocat ou d'une permanence habilitée.</li>
-        <li><strong>Un achat de matériel ou de logiciel, ou une récupération de données sur un appareil en panne</strong>&nbsp;: nous ne vendons rien, et nous n'intervenons pas sur un appareil en panne.</li>
-        <li><strong>Une personne sans moyen de payer la prestation.</strong> Notre service est payant, y compris pour le format court à 30&nbsp;€ TTC (29,38&nbsp;€ HT pour les papiers, 27,65&nbsp;€ HT pour l'ordinateur). Une personne en difficulté financière relève d'abord d'un écrivain public, d'une permanence associative ou d'un accompagnement social gratuit&nbsp;: c'est vers eux qu'il faut l'orienter, pas vers nous.</li>
-        <li><strong>Une situation qui appelle un travailleur social</strong>&nbsp;: protection, mise sous mesure, danger, isolement grave. Nous ne sommes ni un service social ni un service de veille.</li>
+        <li><strong>Un appareil en panne, lent ou qui plante, une connexion coupée.</strong> Nous ne réparons pas et nous ne vendons pas de matériel&nbsp;: à orienter vers un professionnel du matériel informatique.</li>
+        <li><strong>Une aide portant sur la personne elle-même</strong>&nbsp;: à orienter vers un service d'aide à domicile.</li>
+        <li><strong>Un conseil juridique ou fiscal, un recours, un titre de séjour, une naturalisation</strong>&nbsp;: à orienter vers un avocat ou une permanence habilitée.</li>
+        <li><strong>Une personne sans moyen de payer.</strong> Notre service est payant. Un écrivain public, une permanence associative ou un accompagnement social gratuit lui conviendra mieux.</li>
+        <li><strong>Une situation qui appelle un travailleur social</strong>&nbsp;: protection, danger, isolement grave.</li>
       </ul>
     </div>
   </section>
@@ -351,109 +360,63 @@ footer strong{color:var(--encre)}
       <table>
         <thead>
           <tr>
-            <th scope="col">Visite</th>
-            <th scope="col" class="num">Prix de la visite,<br>facturé par AdomSAP</th>
+            <th scope="col">Besoin</th>
+            <th scope="col" class="num">Prix TTC,<br>facturé par AdomSAP</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">2 heures<span class="sub">Sainte-Anne, Le Marin</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>145&nbsp;€ TTC<span class="sub">142,02&nbsp;€ HT papiers<br>133,64&nbsp;€ HT informatique</span></td>
+            <th scope="row">Assistance administrative<span class="sub">+ déplacement</span></th>
+            <td class="num paye"><span class="etq">Prix</span>75&nbsp;€ TTC<span class="sub">73,46&nbsp;€ HT</span></td>
           </tr>
           <tr>
-            <th scope="row">3 heures<span class="sub">Sainte-Anne, Le Marin</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>205&nbsp;€ TTC<span class="sub">200,79&nbsp;€ HT papiers<br>188,94&nbsp;€ HT informatique</span></td>
+            <th scope="row">Assistance informatique<span class="sub">+ déplacement</span></th>
+            <td class="num paye"><span class="etq">Prix</span>75&nbsp;€ TTC<span class="sub">69,12&nbsp;€ HT</span></td>
           </tr>
           <tr>
-            <th scope="row">3 heures<span class="sub">Rivière-Pilote, Le Vauclin, Sainte-Luce</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>225&nbsp;€ TTC<span class="sub">220,37&nbsp;€ HT papiers<br>207,38&nbsp;€ HT informatique</span></td>
+            <th scope="row">Déplacement<span class="sub">Sainte-Anne, Le Marin&nbsp;: 85&nbsp;€ en tout</span></th>
+            <td class="num paye"><span class="etq">Prix</span>10&nbsp;€ TTC<span class="sub">9,79&nbsp;€ HT administratif<br>9,22&nbsp;€ HT informatique</span></td>
           </tr>
           <tr>
-            <th scope="row">2 heures, un jour de passage<span class="sub">Rivière-Pilote, Le Vauclin, Sainte-Luce, le jour où nous passons déjà dans la commune</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>165&nbsp;€ TTC<span class="sub">161,60&nbsp;€ HT papiers<br>152,08&nbsp;€ HT informatique</span></td>
+            <th scope="row">Déplacement<span class="sub">Rivière-Pilote, Le Vauclin, Sainte-Luce&nbsp;: 95&nbsp;€ en tout</span></th>
+            <td class="num paye"><span class="etq">Prix</span>20&nbsp;€ TTC<span class="sub">19,59&nbsp;€ HT administratif<br>18,43&nbsp;€ HT informatique</span></td>
           </tr>
           <tr>
-            <th scope="row">Coup de main solidaire<span class="sub">30&nbsp;€ les 30 minutes, même si c'est plus court&nbsp;; au-delà de 30 minutes, c'est une visite. Déplacement compris, dans les cinq communes</span></th>
-            <td class="num paye"><span class="etq">Prix de la visite</span>30&nbsp;€ TTC<span class="sub">29,38&nbsp;€ HT papiers<br>27,65&nbsp;€ HT informatique</span></td>
+            <th scope="row">Coup de main solidaire<span class="sub">Un courrier à comprendre ou une attestation. Même prix quand une assistance est réglée en 30&nbsp;minutes. Trajet compris</span></th>
+            <td class="num paye"><span class="etq">Prix</span>40&nbsp;€ TTC<span class="sub">39,18&nbsp;€ HT administratif<br>36,87&nbsp;€ HT informatique</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Autres<span class="sub">Gros dossier, ou plusieurs demandes à la fois</span></th>
+            <td class="num paye"><span class="etq">Prix</span>Sur devis<span class="sub">Devis gratuit</span></td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="avantage">
-      <p style="margin:0">Avantage fiscal&nbsp;: reste à la charge de la personne après le crédit d'impôt, au plus tard l'été de l'année suivante.</p>
-      <ul>
-        <li>2 heures, Sainte-Anne ou Le Marin&nbsp;: 85&nbsp;€</li>
-        <li>3 heures, Sainte-Anne ou Le Marin&nbsp;: 115&nbsp;€</li>
-        <li>3 heures, Rivière-Pilote, Le Vauclin ou Sainte-Luce&nbsp;: 135&nbsp;€</li>
-        <li>2 heures un jour de passage&nbsp;: 105&nbsp;€</li>
-        <li>Coup de main solidaire&nbsp;: 15&nbsp;€</li>
-      </ul>
-    </div>
-    <div class="bloc bloc-fort">
-      <h3>
-        Ce qu'il faut dire exactement sur le paiement et sur le crédit d'impôt
-      </h3>
-      <p>La personne <strong>règle le prix entier de la visite à AdomSAP, sur la facture qu'elle reçoit après la visite</strong> (envoyée dans les 8 jours, payable à réception&nbsp;; carte bancaire, virement, chèque à l'ordre d'AdomSAP ou CESU préfinancé). <strong>Jamais d'espèces</strong>, et rien à remettre à l'intervenant. Elle ne paie rien avant la visite.</p>
-      <p>La moitié des heures lui revient <strong>ensuite</strong>, sous forme de crédit d'impôt de 50&nbsp;%&nbsp;: <strong>au plus tard l'été de l'année suivante</strong> (une visite réglée en 2027 est remboursée au plus tard à l'été 2028). Si elle est imposable, c'est une déduction de son impôt&nbsp;; si elle ne l'est pas, elle est remboursée, <strong>à condition de déclarer ces dépenses sur sa déclaration de revenus</strong>. AdomSAP lui remet chaque année une attestation fiscale qui sert de justificatif.</p>
-      <p><strong>N'annoncez jamais le reste à charge comme le prix.</strong> Elle reçoit une facture de 145&nbsp;€ TTC (142,02&nbsp;€ HT pour les papiers, 133,64&nbsp;€ HT pour l'ordinateur) et la règle en entier. C'est la seule formulation exacte, et c'est aussi celle qui évite une déception au moment de payer.</p>
-      <p class="avantage">Avantage fiscal&nbsp;: sur cette visite, 60&nbsp;€ lui reviennent au plus tard l'été de l'année suivante. Le reste à charge, 85&nbsp;€, vaut <em>une fois le crédit d'impôt reçu</em>, jamais à la facture.</p>
-      <p><strong>C'est le crédit d'impôt qui distingue cette offre.</strong> Tous les prestataires d'aide administrative ou informatique ne sont pas déclarés services à la personne&nbsp;: sans cette déclaration, le client ne récupère rien. À prix affiché comparable, la dépense réelle n'est donc pas la même.</p>
-      <p>Prix TTC, déplacement compris, coup de main solidaire inclus. Pas de frais de dossier.</p>
-      <p>Détail du prix d'une visite&nbsp;: 60&nbsp;€ TTC de l'heure (58,77&nbsp;€ HT pour les papiers, 55,30&nbsp;€ HT pour l'informatique), plus le déplacement&nbsp;: 25&nbsp;€ TTC à Sainte-Anne et au Marin (24,49&nbsp;€ HT papiers, 23,04&nbsp;€ HT informatique), 45&nbsp;€ TTC à Rivière-Pilote, au Vauclin et à Sainte-Luce (44,07&nbsp;€ HT papiers, 41,47&nbsp;€ HT informatique). Le coup de main de 30 minutes à 30&nbsp;€ comprend le déplacement. Mode d'intervention «&nbsp;prestataire&nbsp;».</p>
-      <p>Le crédit d'impôt est de 50&nbsp;% des dépenses, dans la limite d'un plafond annuel de dépenses de services à la personne par foyer&nbsp;: 12 000&nbsp;€ dans le cas général, ce plafond pouvant être majoré dans certaines situations (par exemple un membre du foyer de plus de 65 ans), dont <strong>3 000&nbsp;€</strong> pour l'assistance informatique.</p>
-    </div>
-    <div class="bloc bloc-fort bloc-cadre">
-      <h3>
-        Le devis, le délai, la rétractation&nbsp;: ce que vous pouvez en dire
-      </h3>
-      <p><strong>Un devis écrit et gratuit est remis avant chaque visite.</strong> Il dit ce qui sera fait, le prix, le reste à charge, la commune et la date de la visite. La personne est libre de le refuser, sans frais.</p>
-      <p><strong>Première visite 8 à 11 jours après l'accord sur le devis</strong> si la personne coche, elle-même, la case qui demande une visite avant la fin de ses 14 jours de rétractation&nbsp;; <strong>15 à 18 jours</strong> si elle ne la coche pas, au même prix. Les visites ont lieu le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi matin, de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h.</p>
-      <p>Elle dispose de 14 jours pour se rétracter, sans justification&nbsp;; le formulaire est joint au devis. Si elle a demandé une visite anticipée, elle ne peut plus se rétracter une fois la visite entièrement réalisée, et si elle se rétracte après son début, elle paie la part déjà réalisée.</p>
-      <p><strong>À Rivière-Pilote, au Vauclin et à Sainte-Luce</strong>, le devis propose un choix daté&nbsp;: 3 heures à 225&nbsp;€ TTC (220,37&nbsp;€ HT pour les papiers, 207,38&nbsp;€ HT pour l'ordinateur), ou 2 heures à 165&nbsp;€ TTC (161,60&nbsp;€ HT pour les papiers, 152,08&nbsp;€ HT pour l'ordinateur) le jour où nous passons dans la commune.</p>
-      <p>Ces conditions figurent en toutes lettres sur la page destinée aux particuliers&nbsp;: la personne n'a pas à vous croire sur parole ni à vous les demander.</p>
+      <p style="margin:0">Avantage fiscal&nbsp;: après le crédit d'impôt, sous conditions, il reste à la charge de la personne 42,50&nbsp;€ ou 47,50&nbsp;€ selon la commune, et 20&nbsp;€ pour le coup de main. Il arrive au plus tard l'été de l'année suivante, même si elle ne paie pas d'impôt, à condition de déclarer ces dépenses.</p>
     </div>
   </section>
 
-  <section>
-    <h2>Ce que votre orientation déclenche</h2>
-    <ol class="etapes">
-      <li><strong>La personne écrit sur WhatsApp ou par courriel, ou bien elle appelle (ou vous appelez avec elle si elle le souhaite) le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h ou le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h&nbsp;; en dehors de ces horaires, ou si nous sommes en visite, elle laisse un message et nous la rappelons dès que possible.</strong> On écoute ce qui bloque, on demande sa commune, on dit tout de suite si c'est pour nous ou non. Si ce n'est pas pour nous, on le dit et on l'oriente ailleurs, sans facturer quoi que ce soit.</li>
-      <li><strong>Un devis écrit lui est remis, puis un rendez-vous est fixé à son domicile</strong>, à une date écrite sur le devis. Le prix est annoncé avant la visite, jamais découvert sur place. Elle peut demander à un proche d'être présent&nbsp;; nous l'y encourageons.</li>
-      <li><strong>L'intervention a lieu, puis AdomSAP lui envoie la facture.</strong> C'est la personne qui saisit ses identifiants et valide elle-même ses démarches&nbsp;; nous restons à côté d'elle et n'en conservons aucun. L'attestation fiscale annuelle lui parvient ensuite.</li>
-    </ol>
-  </section>
-
-  <section>
+  <section class="saut">
     <h2>Nous joindre</h2>
     <div class="contact">
-      <p>Pour une orientation, une question sur un cas précis, ou pour recevoir cette fiche à l'accueil.</p>
       <a class="tel" href="https://wa.me/596696884814"><span>WhatsApp&nbsp;: <span style="white-space:nowrap">06 96 88 48 14</span></span></a>
-      <p class="mail">Courriel&nbsp;: <span class="insec">backoffice.martinique@</span><wbr><span class="insec">gmail.com</span></p>
-      <p style="margin-top:1rem;margin-bottom:0">Au téléphone, nous décrochons le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h&nbsp;; en dehors de ces horaires, ou si nous sommes en visite, laissez un message, nous vous rappelons dès que possible.</p>
-      <a class="tel" href="tel:+596696884814">
-        <span class="insec">06 96 88 48 14</span>
-      </a>
-      <p style="margin-top:1rem;margin-bottom:0">Zone d'intervention&nbsp;: <strong>Sainte-Anne, Le Marin, Rivière-Pilote, Le Vauclin et Sainte-Luce</strong>, communes entières.</p>
-    </div>
-    <div class="aditer">
-      <p>
-        <strong>Si vous cherchez quoi dire à la personne&nbsp;:</strong>
-      </p>
-      <p>«&nbsp;Il existe quelqu'un qui se déplace chez vous pour vos papiers ou pour votre ordinateur. C'est payant&nbsp;: à Sainte-Anne ou au Marin, une visite de 2 heures coûte 145&nbsp;€ TTC, que vous réglez à AdomSAP sur la facture reçue après la visite. Le devis est gratuit et écrit avant la visite. Vous pouvez écrire sur WhatsApp au <span class="insec">06 96 88 48 14</span> ou par courriel à <span class="insec">backoffice.martinique@</span><wbr><span class="insec">gmail.com</span>, ou appeler à ce même numéro le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h ou le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h, en parler, et décider après. En dehors de ces horaires, ou si nous sommes en visite, laissez un message, nous vous rappelons dès que possible.&nbsp;»</p>
-      <p class="avantage">À dire ensuite, à part&nbsp;: «&nbsp;La moitié des heures, 60&nbsp;€, vous revient en crédit d'impôt, au plus tard l'été de l'année suivante, même si vous ne payez pas d'impôts, si vous déclarez ces dépenses.&nbsp;»</p>
-      <p>Phrase pensée pour être lue à voix haute, ou notée sur un papier que la personne emporte. À Rivière-Pilote, au Vauclin et à Sainte-Luce, les prix sont différents&nbsp;: voir le tableau plus haut.</p>
+      <a class="tel" href="tel:+596696884814"><span>Appeler&nbsp;: <span style="white-space:nowrap">06 96 88 48 14</span></span></a>
+      <p style="margin-top:1rem">Au téléphone, le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h. Sinon, laissez un message, nous vous rappelons dès que possible.</p>
+      <p class="mail" style="margin-bottom:0">Courriel&nbsp;: <span class="insec">backoffice.martinique@</span><wbr><span class="insec">gmail.com</span></p>
     </div>
   </section>
 
   <footer>
-    <p><strong>Assistance administrative à domicile</strong> (activité n°&nbsp;14) et <strong>assistance informatique à domicile</strong> (activité n°&nbsp;11) de l'article D.7231-1 du code du travail, exercées dans le cadre de la coopérative <strong>AdomSAP</strong> — SAS coopérative à capital variable, capital 25 000&nbsp;€, RCS Lyon 944 666 189, 13 quai du Commerce, 69009 Lyon. Organisme de services à la personne <strong>déclaré sous le n°&nbsp;SAP944666189</strong> depuis le 23/05/2025.</p>
-    <p><strong>En cas de litige&nbsp;:</strong> la personne adresse d'abord une réclamation écrite à AdomSAP. Si la réponse ne la satisfait pas, elle peut ensuite saisir gratuitement le médiateur de la consommation, dans l'année qui suit sa réclamation écrite&nbsp;: <strong>Médiation Solution</strong>, 222 chemin de la Bergerie, 01800 Saint-Jean-de-Niost — <span class="insec">04 82 53 93 06</span> — <span class="insec">contact@</span><wbr><span class="insec">sasmediationsolution-conso.fr</span> — site internet&nbsp;: <span class="insec">sasmediationsolution-conso.fr</span></p>
-    <p>Cette activité est <strong>déclarée</strong>, elle n'est pas agréée&nbsp;: l'agrément est un régime distinct, réservé à d'autres prestations. Aucune intervention sur la personne&nbsp;: uniquement sur les papiers et sur le matériel.</p>
-    <p>Intervenant à domicile&nbsp;: Nathanaël Anglio, assistant administratif et informatique à domicile, partenaire indépendant d'AdomSAP. WhatsApp&nbsp;: <a href="https://wa.me/596696884814"><span class="insec">06 96 88 48 14</span></a>. Courriel&nbsp;: <span class="insec">backoffice.martinique@</span><wbr><span class="insec">gmail.com</span>. Téléphone, le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h&nbsp;: <span class="insec">06 96 88 48 14</span>. En dehors de ces horaires, ou si nous sommes en visite, laissez un message, nous vous rappelons dès que possible.</p>
-    <p><strong>Droit de rétractation du client&nbsp;:</strong> 14 jours à compter de la conclusion du contrat, sans justification (articles L.221-18 et suivants du code de la consommation). Si la personne demande que la visite ait lieu avant la fin de ce délai, elle le fait en cochant elle-même une case distincte du devis.</p>
-    <p><a href="/mentions-legales/">Mentions légales</a></p>
-
+    <p><strong>Prestataire, qui facture et délivre l'attestation fiscale&nbsp;: AdomSAP</strong>, SAS coopérative à capital variable, capital 25 000&nbsp;€, RCS Lyon 944 666 189, 13 quai du Commerce, 69009 Lyon, <span class="insec">04 51 42 20 82</span>. Organisme de services à la personne déclaré, non agréé, sous le n°&nbsp;SAP944666189, en mode prestataire. Activités n°&nbsp;14 (assistance administrative) et n°&nbsp;11 (assistance informatique) de l'article D.7231-1 du code du travail.</p>
+    <p><strong>Intervenant&nbsp;:</strong> Nathanaël Anglio, EI, partenaire indépendant d'AdomSAP. Orienter quelqu'un vers nous ne vous engage à rien&nbsp;: aucune exclusivité, aucune convention, aucune commission ni contrepartie.</p>
+    <p><strong>Devis&nbsp;:</strong> gratuit à partir de 100&nbsp;€ TTC par mois, ou sur simple demande. Le vendeur remet gratuitement un devis personnalisé au consommateur à qui il propose une prestation ou un ensemble de prestations dont le prix total est supérieur ou égal à 100&nbsp;€ TTC ou au consommateur qui lui en fait la demande.</p>
+    <p><strong>Crédit d'impôt&nbsp;:</strong> 50&nbsp;% des dépenses, à condition d'avoir son domicile fiscal en France et de les déclarer. Plafond de dépenses par foyer et par an&nbsp;: 12 000&nbsp;€ dans le cas général, dont 3 000&nbsp;€ pour l'informatique.</p>
+    <p><strong>Droit de rétractation du client&nbsp;:</strong> 14 jours à compter de la conclusion du contrat, sans justification (articles L.221-18 et suivants du code de la consommation). S'il demande la visite avant la fin de ce délai, il ne peut plus se rétracter une fois la visite entièrement réalisée&nbsp;; s'il se rétracte après son début, il paie la part déjà réalisée.</p>
+    <p><strong>En cas de litige&nbsp;:</strong> réclamation écrite à AdomSAP d'abord. Sans solution, la personne peut saisir gratuitement le médiateur de la consommation, dans l'année qui suit&nbsp;: Médiation Solution, 222 chemin de la Bergerie, 01800 Saint-Jean-de-Niost, <span class="insec">04 82 53 93 06</span>, <span class="insec">sasmediationsolution-conso.fr</span>.</p>
+    <p><a href="https://apexautomation.fr/mentions-legales/">Mentions légales</a></p>
   </footer>
 </div>
+<a class="wa-bouton" href="https://wa.me/596696884814" target="_blank" rel="noopener" aria-label="Une question&nbsp;? Écrivez-nous sur WhatsApp"><span class="wa-bulle">Une question&nbsp;? <strong>Écrivez-nous</strong></span><span class="wa-pastille"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span></a>
 </body>
 </html>

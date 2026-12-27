@@ -96,28 +96,35 @@
 </script>
 <style>
 
+/* Maquette v2 (26/12/2026) : v1 + le vrai portrait de l'intervenant + « Appeler » en haut sur téléphone.
+   L'idée reste : on entre dans une maison du sud, le matin.
+   Soleil à travers les persiennes, façades peintes, pignon de case autour des photos. */
 :root{
   color-scheme: only light;
   --encre:        #1B365D;
   --encre-forte:  #12233D;
   --gris:         #474B57;
   --papier:       #FFFFFF;
-  --bloc:         #F4F5F8;
-  --filet:        #C3CBD8;
-  --or:           #C8941E;
   --marine:       #1B365D;
   --sur-marine:   #FFFFFF;
-  --sur-marine-2: #D5DFEE;
-  --filet-marine: #6E86A8;
   --focus:        #12233D;
+  --soleil:       #FFCB47;
+  --soleil-clair: #FFD76B;
+  --lagon:        #08434B;
+  --lagon-vif:    #12808A;   /* décor seulement, jamais sous un mot */
+  --lagon-clair:  #D3EEE9;
+  --brique:       #9A321C;
+  --sable:        #FFF8EB;
+  --filet-sable:  #DCCDB0;
+  --filet-lagon:  #5C9198;
+  --sur-lagon-2:  #DDF1EE;
 }
 *{box-sizing:border-box}
 html{font-size:100%;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:#FFFFFF;
+  background:var(--sable);
   color:var(--encre);
-  border-top:6px solid var(--marine);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:1.25rem;
   line-height:1.65;
@@ -125,116 +132,126 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-wrap:break-word;
 }
-.page{max-width:50rem;margin:0 auto;padding:0 1.25rem}
+.page{max-width:72rem;margin:0 auto;padding:0 2rem}
 p{margin:0 0 1.25rem}
 p:last-child{margin-bottom:0}
 strong{font-weight:700;color:var(--encre-forte)}
 a{color:var(--encre-forte)}
 a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-h1,h2,h3{color:var(--encre-forte)}
-h1{font-size:2.25rem;line-height:1.18;font-weight:700;margin:.5rem 0 1.5rem;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:1.75rem;line-height:1.3;font-weight:700;margin:0 0 1.25rem;letter-spacing:-.005em}
-h3{font-size:1.5rem;line-height:1.35;font-weight:700;margin:0 0 .5rem}
-section{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--filet)}
+h1,h2,h3{color:var(--encre-forte);font-weight:700}
+h1{font-size:clamp(2.5rem,4.1vw,3.5rem);line-height:1.12;margin:0 0 1.75rem;letter-spacing:-.025em}
+h2{font-size:2.5rem;line-height:1.15;margin:0 0 1.75rem;letter-spacing:-.02em}
+h3{font-size:1.5rem;line-height:1.3;margin:0 0 .375rem}
+section{padding:4.5rem 0 0}
 
-.entete{padding-top:1.75rem}
-.marque{
-  font-size:1.125rem;font-weight:700;letter-spacing:.02em;
-  color:var(--encre-forte);line-height:1.35;margin:0 0 .625rem;
-}
-.marque-filet{display:flex;height:3px;max-width:12rem;margin:0 0 1.75rem}
-.marque-filet i{flex:1 1 auto;background:var(--encre)}
-.marque-filet b{flex:0 0 3rem;background:var(--or)}
-.chapeau{font-size:1.4375rem;line-height:1.55;max-width:36rem;margin:2rem 0 0;color:var(--encre-forte)}
+/* La rangée de façades peintes, vue de la rue : c'est la signature de la page. */
+.facades{display:flex;height:14px}
+.facades i{flex:3 1 0;background:var(--marine)}
+.facades i:nth-child(2){flex-grow:1;background:var(--papier)}
+.facades i:nth-child(3){flex-grow:4;background:var(--lagon-vif)}
+.facades i:nth-child(4){flex-grow:2;background:var(--brique)}
+.facades i:nth-child(5){flex-grow:1;background:var(--soleil)}
+.facades i:nth-child(6){flex-grow:3;background:var(--lagon)}
 
-.panneau,.panneau-regle{
-  border:1px solid var(--encre);
-  border-radius:2px;
-  padding:1.75rem 1.875rem;
+/* L'entrée : un mur jaune au soleil, et la lumière des persiennes dessus. */
+.entete{position:relative;overflow:hidden}
+.entete::before{
+  content:"";position:absolute;inset:0;background:var(--soleil);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 4.5rem));
 }
-.panneau{background:var(--papier)}
-.panneau-regle{background:var(--bloc);border-left:6px solid var(--encre)}
-.panneau > :last-child,.panneau-regle > :last-child{margin-bottom:0}
+.lumiere{
+  position:absolute;top:-3rem;left:26%;width:27rem;height:34rem;display:flex;gap:1.75rem;
+  transform:skewX(-20deg) rotate(4deg);
+}
+.lumiere i{
+  flex:1;
+  background:repeating-linear-gradient(to bottom,var(--soleil-clair) 0 20px,transparent 20px 33px);
+}
+.entete .page{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:3rem;align-items:start;padding-top:2.75rem;
+}
+.accroche{padding-bottom:6rem}
+.entete .case figcaption{color:var(--encre-forte)}
+.marque{font-size:1.125rem;font-weight:700;letter-spacing:.02em;color:var(--encre-forte);line-height:1.35;margin:0 0 2rem}
+/* « Appeler » en haut : téléphone et tablette seulement, sur la même rangée que la marque. */
+.appel-haut{display:none}
+.souligne{
+  white-space:nowrap;
+  text-decoration:underline;text-decoration-color:var(--brique);
+  text-decoration-thickness:.1em;text-underline-offset:.13em;text-decoration-skip-ink:none;
+}
+.chapeau{font-size:1.4375rem;line-height:1.5;max-width:34rem;margin:0;color:var(--encre-forte)}
 
-.etapes{list-style:none;margin:0;padding:0;position:relative}
-.etape{display:flex;gap:1.25rem;align-items:flex-start;padding-bottom:2rem;position:relative}
-.etape:last-child{padding-bottom:0}
-.etape::before{
-  content:"";position:absolute;left:1.4375rem;top:3.25rem;bottom:.75rem;
-  width:1px;background:var(--filet);
+/* La case : un pignon ajouré au-dessus, la photo comme une grande fenêtre ouverte. */
+.case{margin:0;--mur:var(--lagon);--toit:var(--brique)}
+.pignon{position:relative;aspect-ratio:100/21;background:var(--toit);clip-path:polygon(38% 0,100% 88%,100% 100%,0 100%,0 88%)}
+.pignon::before{
+  content:"";position:absolute;inset:0;background:var(--mur);
+  clip-path:polygon(38% 17%,94% 100%,4% 100%);
 }
-.etape:last-child::before{display:none}
-.num{
-  flex:0 0 auto;width:3rem;height:3rem;border-radius:2px;
-  background:var(--papier);color:var(--encre-forte);
-  border:2px solid var(--encre);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.375rem;font-weight:700;line-height:1;position:relative;z-index:1;
-  font-variant-numeric:tabular-nums;
+.pignon::after{
+  content:"";position:absolute;left:28%;width:22%;top:58%;bottom:9%;
+  background:repeating-linear-gradient(to bottom,var(--soleil) 0 4px,transparent 4px 9px);
 }
-.etape .txt{max-width:34rem;padding-top:.375rem}
-.etape .txt p{margin:0}
-.etape h3{margin-bottom:.25rem;font-size:1.375rem}
+.case img{
+  display:block;width:92%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;
+  margin:-1px 4% 0;border:12px solid var(--mur);border-top:0;background:var(--lagon-clair);
+}
+.case figcaption{margin:.625rem 4% 0;font-size:1.0625rem;line-height:1.45;color:var(--gris)}
+.case-2{--mur:var(--marine);--toit:var(--soleil)}
+.case-2 .pignon{clip-path:polygon(64% 0,100% 88%,100% 100%,0 100%,0 88%)}
+.case-2 .pignon::before{clip-path:polygon(64% 17%,96% 100%,6% 100%)}
+.case-2 .pignon::after{left:53%}
 
-.formules{display:grid;gap:1.5rem}
-.formule{display:flex;flex-direction:column}
+/* Les prix : deux panneaux côte à côte, le tarif puis le total par commune. */
+.prix{padding-top:2.5rem}
+.credit{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:stretch}
+.panneau-prix{padding:2rem 2.25rem}
+.panneau-offres{background:var(--papier);border:3px solid var(--lagon);border-right:0}
+.panneau-communes{background:var(--lagon);color:#FFFFFF}
+table{width:100%;border-collapse:collapse;text-align:left}
+caption{text-align:left;font-size:1.125rem;line-height:1.5;padding-bottom:1.25rem;color:var(--sur-lagon-2)}
+th,td{vertical-align:baseline}
+.etq{display:none}
+.val{font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+thead th{font-size:1.0625rem;font-weight:600;line-height:1.4;padding:0 0 .625rem}
 
-ul.liste{list-style:none;margin:0 0 1.25rem;padding:0}
-ul.liste:last-child{margin-bottom:0}
-ul.liste li{position:relative;padding-left:1.5rem;margin-bottom:.75rem}
-ul.liste li:last-child{margin-bottom:0}
-ul.liste li::before{
-  content:"";position:absolute;left:0;top:.66em;
-  width:.4375rem;height:.4375rem;background:var(--encre);
+.offres thead th{color:var(--gris);border-bottom:4px solid var(--soleil)}
+.offres tbody th,.offres td{padding:1rem 0;border-bottom:1px solid var(--filet-sable)}
+.offres tbody th{font-size:1.3125rem;line-height:1.35;color:var(--encre-forte);padding-right:1.5rem}
+.offres th:first-child{width:62%}
+.offres .sub{display:block;margin-top:.25rem;font-size:1.0625rem;line-height:1.45;font-weight:400;color:var(--gris)}
+.offres .val{display:block;font-size:1.875rem;color:var(--encre-forte)}
+.offres .ht{display:block;margin-top:.25rem;font-size:1.0625rem;line-height:1.45;color:var(--gris)}
+.offres tbody tr:last-child th,.offres tbody tr:last-child td{border-bottom:0;padding-bottom:0}
+
+.communes thead th{color:var(--sur-lagon-2);border-bottom:4px solid var(--soleil)}
+.communes tbody th,.communes td{padding:.8125rem 0;border-bottom:1px solid var(--filet-lagon)}
+.communes tbody th{font-size:1.3125rem;line-height:1.3;color:#FFFFFF;width:44%;padding-right:.75rem}
+.communes .val{display:block;font-size:1.875rem;color:var(--soleil-clair)}
+.communes .ht{display:block;font-size:1.0625rem;line-height:1.4;color:var(--sur-lagon-2)}
+.communes tbody tr:last-child th,.communes tbody tr:last-child td{border-bottom:0;padding-bottom:0}
+
+.avantage{
+  grid-column:1/-1;background:var(--soleil);color:var(--encre-forte);
+  font-size:1.125rem;line-height:1.55;padding:1.25rem 2.25rem;margin:0;
 }
 
-.credit{
-  background:var(--marine);color:var(--sur-marine);
-  border:1px solid var(--marine);border-radius:2px;
-  padding:1.75rem 1.875rem;
+/* Nous joindre : une bande d'eau claire sur toute la largeur. */
+.joindre{margin-top:5rem;padding:0;background:var(--lagon-clair)}
+.joindre .page{padding-top:3.5rem;padding-bottom:3.75rem}
+.contact{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4rem;align-items:start}
+.ecrire > p{font-size:1.4375rem;line-height:1.5;color:var(--encre-forte)}
+.quand{border-left:8px solid var(--lagon);padding-left:1.5rem;margin-top:2rem}
+/* Le vrai portrait : un tirage posé droit, sans toit de case, pour ne pas le confondre
+   avec les images générées. 240 px affichés pour 533 px de fichier : net sur écran dense. */
+.portrait{margin:0 0 1.5rem}
+.portrait img{
+  display:block;width:256px;height:304px;object-fit:cover;object-position:18% 0;
+  border:8px solid var(--papier);box-shadow:12px 12px 0 var(--soleil);background:var(--brique);
 }
-.credit > :last-child{margin-bottom:0}
-.grille-credit{width:100%;border-collapse:collapse;margin:0 0 1.5rem;text-align:left}
-.grille-credit caption{
-  text-align:left;font-size:1.125rem;line-height:1.5;
-  color:var(--sur-marine-2);padding-bottom:1rem;
-}
-.grille-credit th,.grille-credit td{
-  padding:.875rem 1rem;border-bottom:1px solid var(--filet-marine);
-  vertical-align:baseline;
-}
-.grille-credit thead th{
-  font-size:1.0625rem;font-weight:600;line-height:1.4;
-  color:var(--sur-marine-2);border-bottom:2px solid var(--or);
-}
-.grille-credit th:first-child{width:55%;padding-left:0}
-.grille-credit th:nth-child(2){width:45%}
-.grille-credit tbody th{font-size:1.25rem;font-weight:700}
-.grille-credit tbody th .sub{
-  display:block;margin-top:.25rem;
-  font-size:1.0625rem;line-height:1.45;font-weight:400;
-  color:var(--sur-marine-2);
-}
-.grille-credit tbody tr:last-child th,
-.grille-credit tbody tr:last-child td{border-bottom:0}
-.grille-credit .val{
-  font-size:1.75rem;font-weight:700;line-height:1.2;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.grille-credit .etq{display:none}
-.grille-credit .ht{display:block;margin-top:.25rem;font-size:1.0625rem;line-height:1.45;color:var(--sur-marine-2)}
-/* Les communes : grille serrée, une ligne par commune. */
-.grille-credit + .grille-credit th,.grille-credit + .grille-credit td{padding-top:.5rem;padding-bottom:.5rem}
-.grille-credit + .grille-credit .val{font-size:1.375rem}
-.grille-credit + .grille-credit .ht{display:inline-block;margin:0 0 0 .75rem}
-.avantage{font-size:1rem;line-height:1.55;font-weight:400}
-.credit .avantage{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--filet-marine);color:var(--sur-marine-2)}
-
-.contact{
-  background:var(--bloc);border:1px solid var(--encre);border-top:6px solid var(--encre);
-  border-radius:2px;padding:1.75rem 1.875rem;
-}
-.contact p{max-width:32rem}
+.portrait figcaption{margin-top:1.5rem;font-size:1.0625rem;line-height:1.45;color:var(--encre-forte)}
 .tel{
   display:flex;align-items:center;justify-content:center;
   background:var(--marine);color:var(--sur-marine);
@@ -246,99 +263,152 @@ ul.liste li::before{
   margin:1.5rem 0 0;
 }
 /* Écrire d'abord, appeler ensuite : le second bouton est clair. */
-.tel + .tel{background:var(--papier);color:var(--encre-forte);margin:.75rem 0 1.25rem}
+.tel + .tel{background:var(--papier);color:var(--encre-forte);margin:.75rem 0 0}
 .tel:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.mail{font-size:1.25rem;margin:0 0 1rem}
 .insec{white-space:nowrap}
 
-footer{
-  margin-top:4rem;
-  background:var(--bloc);
-  border-top:4px solid var(--encre);
-  padding:2.5rem 0 3rem;
-  font-size:1.0625rem;line-height:1.6;color:var(--gris);
+/* Les étapes : trois numéros de maison émaillés, posés un peu de travers. */
+.deroule{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:4rem;align-items:center}
+.deroule h2{grid-column:1/-1}
+.etapes{list-style:none;margin:0;padding:0}
+.etape{display:flex;gap:1.75rem;align-items:flex-start;padding-bottom:2.25rem}
+.etape:last-child{padding-bottom:0}
+.num{
+  flex:0 0 auto;width:4.5rem;height:4.5rem;border-radius:4px;
+  background:var(--soleil);color:var(--encre-forte);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;
+  transform:rotate(-5deg);
 }
-footer .page{padding-top:0}
-footer p{margin:0 0 1rem;max-width:44rem}
+.etape:nth-child(2) .num{background:var(--lagon);color:#FFFFFF;transform:rotate(4deg)}
+.etape:nth-child(3) .num{background:var(--brique);color:#FFFFFF;transform:rotate(-3deg)}
+.etape .txt{max-width:36rem}
+.etape .txt p{margin:0}
+
+/* Ce que nous ne faisons pas : même taille que le reste, rien de caché. */
+.limites{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);column-gap:3.5rem;align-items:start}
+.limites h2{text-wrap:balance}
+ul.liste{list-style:none;margin:0;padding:0;border-top:4px solid var(--brique)}
+ul.liste li{padding:1.25rem 0;border-bottom:1px solid var(--filet-sable)}
+ul.liste li:last-child{border-bottom:0;padding-bottom:0}
+
+footer{margin-top:5rem;background:var(--papier);font-size:1.0625rem;line-height:1.6;color:var(--gris)}
+footer .page{padding-top:2.75rem;padding-bottom:3rem}
+footer p{margin:0 0 1rem;max-width:48rem}
 footer p:last-child{margin:0}
-footer strong{color:var(--encre-forte)}
 a.lien-texte{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
-@media (min-width:48rem){
-  .formules{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-  h1{font-size:2.625rem}
+/* Tablette : une seule colonne partout, la photo garde une taille raisonnable. */
+@media screen and (max-width:60rem){
+  .page{padding:0 1.5rem}
+  .entete .page{display:block;padding-top:2.25rem}
+  .accroche{padding-bottom:2rem}
+  .entete::before{bottom:7rem}
+  .haut{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+  .haut .marque{margin:0}
+  .appel-haut{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    min-height:3.5rem;padding:0 1.25rem;border-radius:2px;
+    background:var(--marine);color:var(--sur-marine);
+    font-size:1.25rem;font-weight:700;line-height:1.2;text-decoration:none;
+  }
+  .case{max-width:26rem;margin:0 auto}
+  .credit,.contact,.deroule,.limites{grid-template-columns:minmax(0,1fr)}
+  .panneau-offres{border-right:3px solid var(--lagon);border-bottom:0}
+  .contact{gap:2.25rem}
+  .deroule .case{margin:0 auto 2.5rem;width:100%;grid-row:2}
 }
 @media screen and (max-width:40rem){
-  .entete{padding-top:1.25rem}
-  .marque-filet{margin-bottom:1.25rem}
-  h1{font-size:1.875rem;margin-bottom:1rem}
-  h2{font-size:1.5rem}
-  .chapeau{font-size:1.25rem}
-  section{margin-top:2.75rem;padding-top:2rem}
-  .panneau,.panneau-regle,.contact{padding:1.25rem}
-  .credit{padding:1rem}
-  .grille-credit{margin-bottom:1rem}
-  .grille-credit caption{font-size:1.0625rem;line-height:1.35;padding-bottom:.625rem}
+  .page{padding:0 1.25rem}
+  .facades{height:10px}
+  h1{font-size:2.125rem;line-height:1.12;margin-bottom:1.125rem}
+  h2{font-size:1.875rem;margin-bottom:1.25rem}
+  h3{font-size:1.375rem}
+  section{padding-top:3.25rem}
+  .entete .page{padding-top:.75rem}
+  .entete::before{bottom:6rem;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 2.5rem))}
+  .haut{margin-bottom:.625rem}
+  .marque{font-size:1.0625rem}
+  .chapeau{font-size:1.25rem;line-height:1.5}
+  .accroche{padding-bottom:.75rem}
+  .lumiere{left:18%;width:19rem;height:30rem}
+  /* La première photo reste basse : les prix doivent suivre sans chercher. */
+  .case img{aspect-ratio:3/2;border-width:8px;border-top:0}
+  .entete .case img{aspect-ratio:2/1}
+  .pignon{aspect-ratio:100/15}
+  .case figcaption{margin-top:.375rem}
+  .prix{padding-top:1rem}
+  .prix h2{margin-bottom:.75rem}
+  .panneau-prix{padding:1.125rem 1.25rem 1.25rem}
+  .avantage{padding:1.125rem 1.25rem}
+  .joindre{margin-top:3.25rem}
+  .joindre .page{padding-top:2.5rem;padding-bottom:2.75rem}
+  .ecrire > p{font-size:1.25rem}
+  .quand{padding-left:1.25rem;border-left-width:6px}
+  footer{margin-top:3.5rem}
+  caption{font-size:1.0625rem;line-height:1.4;padding-bottom:1rem}
   /* Téléphone, les offres : le prix se lit sous son nom, suivi de sa précision. */
-  .grille-credit:first-child,.grille-credit:first-child tbody,.grille-credit:first-child tr,
-  .grille-credit:first-child td,.grille-credit:first-child th{display:block}
-  .grille-credit:first-child caption{display:block;width:100%}
-  .grille-credit:first-child thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .grille-credit:first-child tbody tr{border-top:1px solid var(--filet-marine);padding:.625rem 0}
-  .grille-credit:first-child tbody tr:first-child{border-top:2px solid var(--or)}
-  .grille-credit:first-child tbody tr:last-child{padding-bottom:0}
-  .grille-credit:first-child th,.grille-credit:first-child td{border-bottom:0;padding:0;width:auto}
-  .grille-credit:first-child tbody th{line-height:1.3}
-  .grille-credit:first-child tbody th .sub{margin-top:0;font-size:1rem;line-height:1.35}
-  .grille-credit:first-child td{line-height:1.35}
-  .grille-credit:first-child .etq{
+  .offres,.offres tbody,.offres tr,.offres td,.offres th{display:block}
+  .offres thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .offres tbody tr{border-top:1px solid var(--filet-sable);padding:.875rem 0}
+  .offres tbody tr:first-child{border-top:0;padding-top:0}
+  .offres tbody tr:last-child{padding-bottom:0}
+  .offres tbody th,.offres td{border-bottom:0;padding:0}
+  .offres th:first-child{width:auto}
+  .offres tbody th{font-size:1.25rem;line-height:1.3}
+  .offres .sub{margin-top:.125rem;line-height:1.4}
+  .offres td{margin-top:.25rem}
+  .offres .etq,.communes .etq{
     display:block;position:absolute;width:1px;height:1px;
     overflow:hidden;clip-path:inset(50%);white-space:nowrap;
   }
-  .grille-credit:first-child .val{font-size:1.5rem;margin-right:.375rem}
-  .grille-credit:first-child .ht{display:inline;font-size:1rem;line-height:1.35}
-  /* Téléphone, les communes : commune, total et déplacement sur une même rangée. */
-  .grille-credit + .grille-credit thead th{font-size:1rem;padding:0 0 .25rem}
-  .grille-credit + .grille-credit th:first-child{width:42%}
-  .grille-credit + .grille-credit th:nth-child(2){width:58%}
-  .grille-credit + .grille-credit tbody th,.grille-credit + .grille-credit td{padding:.3125rem 0;vertical-align:middle}
-  .grille-credit + .grille-credit tbody th{font-size:1.125rem;line-height:1.3}
-  .grille-credit + .grille-credit td{display:flex;align-items:center;gap:.75rem}
-  .grille-credit + .grille-credit .ht{font-size:1rem;line-height:1.25;margin:0}
-  .credit .avantage{margin-top:.75rem;padding-top:.75rem;line-height:1.4}
+  .offres .val{display:inline;font-size:1.75rem;margin-right:.375rem}
+  .offres .ht{display:inline}
+  .communes tbody th{font-size:1.1875rem;width:46%}
+  .communes tbody th,.communes td{padding:.5rem 0;vertical-align:middle}
+  /* Commune, total et déplacement sur une même rangée, comme sur la page actuelle. */
+  .communes tbody tr{display:flex;align-items:center;border-bottom:1px solid var(--filet-lagon)}
+  .communes tbody tr:last-child{border-bottom:0}
+  .communes tbody,.communes thead,.communes{display:block}
+  .communes caption{display:block}
+  .communes thead tr{display:flex}
+  .communes thead th:first-child,.communes tbody th{flex:0 0 44%;width:auto}
+  .communes thead th:last-child{flex:1}
+  .communes tbody th,.communes td{border-bottom:0}
+  .communes td{flex:1;display:flex;align-items:center;gap:.75rem}
+  .communes .val{font-size:1.625rem}
+  .communes .ht{line-height:1.25}
 }
 @media screen and (max-width:26rem){
   .page{padding:0 1rem}
-  .etape{gap:.875rem}
-  .etape::before{left:1.3125rem}
-  .num{width:2.625rem;height:2.625rem;font-size:1.25rem}
+  .etape{gap:1rem}
+  .num{width:3.25rem;height:3.25rem;font-size:1.875rem}
   .tel{padding:1rem .5rem}
 }
 @media print{
   @page{size:A4;margin:15mm}
-  :root{
-    --bloc:#FFFFFF!important;--marine:#FFFFFF!important;
-    --sur-marine:#12233D!important;--sur-marine-2:#474B57!important;
-    --filet-marine:#1B365D!important;
-  }
-  body{font-size:12.5pt;line-height:1.55;background:#FFFFFF;color:#1B365D;border-top:3pt solid #1B365D}
-  .page{max-width:none;padding:0}
-  section{margin-top:18pt;padding-top:12pt}
-  h1{font-size:22pt}h2{font-size:17pt}h3{font-size:14pt}
-  .chapeau{font-size:14pt}
-  .credit{border:2pt solid #1B365D}
-  .tel{font-size:20pt;min-height:0;padding:8pt;border:2pt solid #1B365D;color:#12233D}
-  footer{font-size:11pt;margin-top:22pt;padding:12pt 0 0;background:#FFFFFF}
-  .formule,.panneau,.panneau-regle,.credit,.contact,.etape{break-inside:avoid}
+  body{font-size:12.5pt;line-height:1.5;background:#FFFFFF;color:#1B365D}
+  .page,.joindre .page,footer .page{max-width:none;padding:0}
+  .lumiere,.facades,.case,.entete::before,.appel-haut{display:none}
+  .entete .page,.credit,.contact,.deroule,.limites{display:block;padding:0}
+  .accroche{padding:0}
+  section,.joindre{padding:0;margin-top:18pt;background:#FFFFFF}
+  h1{font-size:22pt}h2{font-size:17pt;margin-bottom:8pt}h3{font-size:14pt}
+  .chapeau,.ecrire > p{font-size:14pt}
+  .panneau-prix,.avantage{border:2pt solid #1B365D;padding:10pt;background:#FFFFFF}
+  .panneau-communes,.panneau-communes *,.avantage{color:#12233D!important}
+  .tel{font-size:20pt;min-height:0;padding:8pt;border:2pt solid #1B365D;color:#12233D;background:#FFFFFF}
+  .portrait{margin-top:12pt;break-inside:avoid}
+  .portrait img{width:32mm;height:38mm;border:0;box-shadow:none}
+  .num,.etape:nth-child(n) .num{background:#FFFFFF;color:#12233D;border:2pt solid #1B365D;transform:none}
+  footer{font-size:11pt;margin-top:22pt}
+  .panneau-prix,.contact,.etape{break-inside:avoid}
   a{color:#12233D;text-decoration:none}
   a.lien-texte{text-decoration:none}
 }
 @media (forced-colors: active){
-  .panneau,.panneau-regle,.credit,.contact,.tel,.num{
-    border:2px solid CanvasText!important;
-  }
-  .marque-filet i,.marque-filet b,ul.liste li::before{background:CanvasText!important}
+  .panneau-prix,.avantage,.tel,.appel-haut,.num{border:2px solid CanvasText!important}
 }
 
 /* Bouton WhatsApp : pastille ronde et bulle d'invitation. Sous 80rem, la bulle se replie seule. */
@@ -402,95 +472,126 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 </head>
 <body>
 
-<div class="page">
+<div class="facades" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <header class="entete">
-    <p class="marque">Assistance à domicile · Sud de la Martinique</p>
-    <div class="marque-filet" role="presentation" aria-hidden="true"><i></i><b></b></div>
+<header class="entete">
+  <div class="lumiere" aria-hidden="true"><i></i><i></i></div>
+  <div class="page">
+    <div class="accroche">
+      <div class="haut">
+        <p class="marque">Assistance à domicile · Sud de la Martinique</p>
+        <a class="appel-haut" href="tel:+596696884814" aria-label="Appeler le 06 96 88 48 14">Appeler</a>
+      </div>
+      <h1>On vient <span class="souligne">chez vous</span>, pour vos papiers et pour l'informatique.</h1>
+      <p class="chapeau"><strong>Téléphone, tablette, ordinateur, imprimante, box&nbsp;:</strong> on installe et on vous apprend à vous en servir. <strong>Courriers, formulaires, démarches en ligne&nbsp;:</strong> on les fait avec vous.</p>
+    </div>
+    <figure class="case">
+      <div class="pignon" aria-hidden="true"></div>
+      <img src="photos/s1-courrier.jpg" width="1200" height="900" fetchpriority="high" alt="Une dame souriante lit un courrier à sa table, une main lui montre une ligne.">
+      <figcaption>Image générée par IA.</figcaption>
+    </figure>
+  </div>
+</header>
 
-    <h1>On vient chez vous, pour vos papiers et pour l'informatique.</h1>
-    <p class="chapeau" style="margin-top:0"><strong>Téléphone, tablette, ordinateur, imprimante, box&nbsp;:</strong> on installe et on vous apprend à vous en servir. <strong>Courriers, formulaires, démarches en ligne&nbsp;:</strong> on les fait avec vous.</p>
-  </header>
+<main>
 
-  <section style="margin-top:2rem;padding-top:0;border-top:0">
-    <h2>Les prix</h2>
-    <div class="credit">
-      <table class="grille-credit">
-        <thead>
-          <tr>
-            <th scope="col">Votre besoin</th>
-            <th scope="col">Prix</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Assistance administrative<span class="sub">Une démarche, un formulaire ou des papiers à trier</span></th>
-            <td><span class="etq">Prix</span><span class="val">75&nbsp;€ TTC</span><span class="ht">+ déplacement</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Assistance informatique<span class="sub">Un appareil à installer, ou apprendre à s'en servir</span></th>
-            <td><span class="etq">Prix</span><span class="val">75&nbsp;€ TTC</span><span class="ht">+ déplacement</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Coup de main solidaire<span class="sub">Un courrier à comprendre ou une attestation, rien de plus long</span></th>
-            <td><span class="etq">Prix</span><span class="val">40&nbsp;€ TTC</span><span class="ht">trajet compris</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Autres<span class="sub">Retraite, réversion, MDPH, APA, logement social, décès, ordinateur neuf à préparer en entier, photos à transférer, ou plusieurs demandes à la fois</span></th>
-            <td><span class="etq">Prix</span><span class="val">Sur devis</span><span class="ht">Devis gratuit</span></td>
-          </tr>
-        </tbody>
-      </table>
-      <table class="grille-credit">
-        <caption><strong style="color:inherit">Ce que vous payez en tout pour une assistance</strong>, déplacement aller et retour compris, TTC. <strong style="color:inherit">Si c'est réglé en 30&nbsp;minutes, vous ne payez que 40&nbsp;€.</strong></caption>
-        <thead>
-          <tr>
-            <th scope="col">Votre commune</th>
-            <th scope="col">Total à payer</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Sainte-Anne</th>
-            <td><span class="etq">Total à payer</span><span class="val">85&nbsp;€</span><span class="ht">dont 10&nbsp;€ de déplacement</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Le Marin</th>
-            <td><span class="etq">Total à payer</span><span class="val">85&nbsp;€</span><span class="ht">dont 10&nbsp;€ de déplacement</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Rivière-Pilote</th>
-            <td><span class="etq">Total à payer</span><span class="val">95&nbsp;€</span><span class="ht">dont 20&nbsp;€ de déplacement</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Le Vauclin</th>
-            <td><span class="etq">Total à payer</span><span class="val">95&nbsp;€</span><span class="ht">dont 20&nbsp;€ de déplacement</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Sainte-Luce</th>
-            <td><span class="etq">Total à payer</span><span class="val">95&nbsp;€</span><span class="ht">dont 20&nbsp;€ de déplacement</span></td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="avantage">Avantage fiscal&nbsp;: après le crédit d'impôt, sous conditions, il vous reste 42,50&nbsp;€ ou 47,50&nbsp;€ à charge selon la commune, et 20&nbsp;€ pour le coup de main. Vous réglez d'abord le prix entier&nbsp;; le crédit d'impôt arrive au plus tard l'été de l'année suivante.</p>
+  <section class="prix">
+    <div class="page">
+      <h2>Les prix</h2>
+      <div class="credit">
+        <div class="panneau-prix panneau-offres">
+          <table class="offres">
+            <thead>
+              <tr>
+                <th scope="col">Votre besoin</th>
+                <th scope="col">Prix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Assistance administrative<span class="sub">Une démarche, un formulaire ou des papiers à trier</span></th>
+                <td><span class="etq">Prix</span><span class="val">75&nbsp;€ TTC</span><span class="ht">+ déplacement</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Assistance informatique<span class="sub">Un appareil à installer, ou apprendre à s'en servir</span></th>
+                <td><span class="etq">Prix</span><span class="val">75&nbsp;€ TTC</span><span class="ht">+ déplacement</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Coup de main solidaire<span class="sub">Un courrier à comprendre ou une attestation, rien de plus long</span></th>
+                <td><span class="etq">Prix</span><span class="val">40&nbsp;€ TTC</span><span class="ht">trajet compris</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Autres<span class="sub">Retraite, réversion, MDPH, APA, logement social, décès, ordinateur neuf à préparer en entier, photos à transférer, ou plusieurs demandes à la fois</span></th>
+                <td><span class="etq">Prix</span><span class="val">Sur devis</span><span class="ht">Devis gratuit</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panneau-prix panneau-communes">
+          <table class="communes">
+            <caption><strong style="color:inherit">Ce que vous payez en tout pour une assistance</strong>, déplacement aller et retour compris, TTC. <strong style="color:inherit">Si c'est réglé en 30&nbsp;minutes, vous ne payez que 40&nbsp;€.</strong></caption>
+            <thead>
+              <tr>
+                <th scope="col">Votre commune</th>
+                <th scope="col">Total à payer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Sainte-Anne</th>
+                <td><span class="etq">Total à payer</span><span class="val">85&nbsp;€</span><span class="ht">dont 10&nbsp;€ de déplacement</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Le Marin</th>
+                <td><span class="etq">Total à payer</span><span class="val">85&nbsp;€</span><span class="ht">dont 10&nbsp;€ de déplacement</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Rivière-Pilote</th>
+                <td><span class="etq">Total à payer</span><span class="val">95&nbsp;€</span><span class="ht">dont 20&nbsp;€ de déplacement</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Le Vauclin</th>
+                <td><span class="etq">Total à payer</span><span class="val">95&nbsp;€</span><span class="ht">dont 20&nbsp;€ de déplacement</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Sainte-Luce</th>
+                <td><span class="etq">Total à payer</span><span class="val">95&nbsp;€</span><span class="ht">dont 20&nbsp;€ de déplacement</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="avantage">Avantage fiscal&nbsp;: après le crédit d'impôt, sous conditions, il vous reste 42,50&nbsp;€ ou 47,50&nbsp;€ à charge selon la commune, et 20&nbsp;€ pour le coup de main. Vous réglez d'abord le prix entier&nbsp;; le crédit d'impôt arrive au plus tard l'été de l'année suivante.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="joindre">
+    <div class="page">
+      <h2>Nous joindre</h2>
+      <div class="contact">
+        <div class="ecrire">
+          <p>Dites-nous ce qui vous embête, avec vos mots. Vos enfants peuvent aussi nous écrire pour vous.</p>
+          <a class="tel" href="https://wa.me/596696884814"><span>WhatsApp&nbsp;: <span class="insec">06 96 88 48 14</span></span></a>
+          <a class="tel" href="tel:+596696884814"><span>Appeler&nbsp;: <span class="insec">06 96 88 48 14</span></span></a>
+          <div class="quand">
+            <p><strong>On vient chez vous le lundi ou le jeudi matin.</strong></p>
+            <p>Au téléphone, le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h. Sinon, laissez un message, nous vous rappelons dès que possible.</p>
+          </div>
+        </div>
+        <div class="qui">
+          <figure class="portrait">
+            <img src="photos/nathanael-640.jpg" width="640" height="640" loading="lazy" alt="Portrait de Nathanaël Anglio, souriant, en pull noir.">
+            <figcaption>Photo réelle de Nathanaël Anglio.</figcaption>
+          </figure>
+          <p><strong>C'est Nathanaël Anglio qui vient chez vous</strong>, partenaire indépendant de la coopérative AdomSAP, organisme de services à la personne déclaré.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Nous joindre</h2>
-    <div class="contact">
-      <p>Dites-nous ce qui vous embête, avec vos mots. Vos enfants peuvent aussi nous écrire pour vous.</p>
-      <a class="tel" href="https://wa.me/596696884814"><span>WhatsApp&nbsp;: <span class="insec">06 96 88 48 14</span></span></a>
-      <a class="tel" href="tel:+596696884814"><span>Appeler&nbsp;: <span class="insec">06 96 88 48 14</span></span></a>
-      <p><strong>On vient chez vous le lundi ou le jeudi matin.</strong></p>
-      <p>Au téléphone, le lundi de 8&nbsp;h&nbsp;à&nbsp;18&nbsp;h et le jeudi de 8&nbsp;h&nbsp;à&nbsp;12&nbsp;h. Sinon, laissez un message, nous vous rappelons dès que possible.</p>
-      <p><strong>C'est Nathanaël Anglio qui vient chez vous</strong>, partenaire indépendant de la coopérative AdomSAP, organisme de services à la personne déclaré.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Comment ça se passe</h2>
-    <div class="panneau">
+    <div class="page deroule">
+      <h2>Comment ça se passe</h2>
       <ol class="etapes">
         <li class="etape">
           <span class="num" aria-hidden="true">1</span>
@@ -514,12 +615,17 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
           </div>
         </li>
       </ol>
+      <figure class="case case-2">
+        <div class="pignon" aria-hidden="true"></div>
+        <img src="photos/s2-tablette.jpg" width="1200" height="900" loading="lazy" alt="Un monsieur souriant découvre sa nouvelle tablette, des mains lui montrent où appuyer.">
+        <figcaption>Image générée par IA.</figcaption>
+      </figure>
     </div>
   </section>
 
   <section>
-    <h2>Ce que nous ne faisons pas</h2>
-    <div class="panneau-regle">
+    <div class="page limites">
+      <h2>Ce que nous ne faisons pas</h2>
       <ul class="liste">
         <li><strong>Pas de réparation&nbsp;:</strong> appareil en panne, lent ou qui plante, connexion coupée. Si une panne empêche tout le travail prévu, vous ne payez rien, même pas le déplacement.</li>
         <li><strong>Vos mots de passe restent à vous.</strong> C'est vous qui les tapez, nous ne les gardons pas.</li>
@@ -528,9 +634,10 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
+  <div class="facades" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="page">
     <p><strong>Votre prestataire&nbsp;: AdomSAP</strong>, société par actions simplifiée coopérative à capital variable, capital 25 000&nbsp;€, RCS Lyon 944 666 189, 13 quai du Commerce, 69009 Lyon, téléphone <span class="insec">04 51 42 20 82</span>. Organisme de services à la personne déclaré sous le n°&nbsp;SAP944666189, à vérifier sur <a class="lien-texte" href="https://nova.entreprises.gouv.fr/nc/annuaire/" rel="noopener"><span class="insec">l'annuaire public</span></a>. Assistance administrative et assistance informatique, en mode prestataire. Votre intervenant&nbsp;: Nathanaël Anglio, EI.</p>
     <p><strong>Prix hors taxes</strong>, pour l'administratif (TVA 2,1&nbsp;%) puis l'informatique (TVA 8,5&nbsp;%)&nbsp;: assistance 73,46&nbsp;€ et 69,12&nbsp;€&nbsp;; déplacement 9,79&nbsp;€ et 9,22&nbsp;€ à Sainte-Anne et au Marin, 19,59&nbsp;€ et 18,43&nbsp;€ dans les trois autres communes. Coup de main&nbsp;: 39,18&nbsp;€ et 36,87&nbsp;€.</p>
@@ -539,6 +646,7 @@ a.lien-texte:focus-visible{outline:3px solid currentColor;outline-offset:2px}
     <p><strong>Changer d'avis&nbsp;:</strong> vous avez 14 jours à partir de votre accord, sans donner de raison (articles L.221-18 et suivants du code de la consommation). Un message clair suffit&nbsp;; un formulaire est joint au message que vous recevez avant votre accord. Si vous demandez la visite avant la fin de ces 14 jours, vous ne pouvez plus changer d'avis une fois la visite entièrement faite&nbsp;; si vous changez d'avis après son début, vous payez seulement la part déjà faite. Vous pouvez aussi attendre la fin des 14 jours, au même prix.</p>
     <p><strong>Un problème&nbsp;?</strong> Écrivez d'abord à AdomSAP. Sans solution, vous pouvez saisir gratuitement le médiateur de la consommation, dans l'année qui suit votre réclamation&nbsp;: Médiation Solution, 222 chemin de la Bergerie, 01800 Saint-Jean-de-Niost, téléphone <span class="insec">04 82 53 93 06</span>, <a class="lien-texte" href="https://sasmediationsolution-conso.fr" rel="noopener"><span class="insec">sasmediationsolution-</span><wbr><span class="insec">conso.fr</span></a>.</p>
     <p><strong>Un ancien document avec un autre prix&nbsp;?</strong> Dites-le dès le premier échange&nbsp;: dans nos cinq communes, nous appliquons son prix une fois.</p>
+    <p class="credit-images">Images d'illustration générées par intelligence artificielle&nbsp;: les personnes et les lieux représentés n'existent pas. Seul le portrait de Nathanaël Anglio est une vraie photo.</p>
     <p><a class="lien-texte" href="/mentions-legales/">Mentions légales</a></p>
   </div>
 </footer>

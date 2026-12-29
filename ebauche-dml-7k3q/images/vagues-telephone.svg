@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="380" y1="40" x2="120" y2="330"><stop offset="0" stop-color="#94867a"/><stop offset=".35" stop-color="#4b4339"/><stop offset="1" stop-color="#0f0d0b"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="350" y1="290" x2="180" y2="620"><stop offset="0" stop-color="#6b5f52"/><stop offset=".45" stop-color="#2c2722"/><stop offset="1" stop-color="#0b0a09"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="390" y1="560" x2="190" y2="790"><stop offset="0" stop-color="#7d766e"/><stop offset=".45" stop-color="#332e29"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#c9b8a2" stop-opacity=".2"/><stop offset=".6" stop-color="#dccfbd" stop-opacity=".7"/><stop offset="1" stop-color="#fff6ea"/></linearGradient>
+<filter id="f" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="390" height="800" fill="#0b0a09"/>
+<path d="M-10 210C40 60 180 90 270 70S370 10 400-30V810H-10Z" fill="url(#a)"/>
+<path d="M-10 210C40 60 180 90 270 70S370 10 400-30" fill="none" stroke="url(#l)" stroke-width="1.2"/>
+<path d="M-10 470C30 300 190 400 290 350S380 250 400 170" fill="none" stroke="#000" stroke-width="30" filter="url(#f)" opacity=".85"/>
+<path d="M-10 470C30 300 190 400 290 350S380 250 400 170V810H-10Z" fill="url(#b)"/>
+<path d="M-10 470C30 300 190 400 290 350S380 250 400 170" fill="none" stroke="url(#l)" stroke-width="1.4"/>
+<path d="M60 820C70 620 330 690 400 440" fill="none" stroke="#000" stroke-width="30" filter="url(#f)" opacity=".8"/>
+<path d="M60 820C70 620 330 690 400 440V820Z" fill="url(#d)"/>
+<path d="M60 820C70 620 330 690 400 440" fill="none" stroke="url(#l)" stroke-width="1.4"/>
+</svg>

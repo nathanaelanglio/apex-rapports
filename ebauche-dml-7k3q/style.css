@@ -1,0 +1,101 @@
+:root{
+  --noir:#0b0a09;
+  --nuit:#141210;
+  --argent:#f3eee7;
+  --brume:#c5bcb0;
+  --bronze:#d9b48a;
+  --filet:#3d362f;
+  --bord:#8d8071;
+  --titre:'Avenir Next Condensed','Bahnschrift','Roboto Condensed','Arial Narrow',system-ui,sans-serif;
+  --texte:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --marge:22px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--noir);color:var(--argent);font:400 17px/1.55 var(--texte)}
+h1,h2,h3{font-family:var(--titre);font-stretch:75%;font-weight:600;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,68px)}
+.dedans{width:100%;max-width:1240px;margin:0 auto;padding-inline:var(--marge)}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+
+/* Bandeau et tête */
+.ebauche{background:var(--bronze);color:#1b1510;text-align:center;font-size:13px;font-weight:600;padding:5px 12px}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;position:relative;z-index:2}
+.nom{font-family:var(--titre);font-stretch:75%;font-weight:600;font-size:21px}
+.langue{color:var(--argent);text-decoration:none;font-size:16px;padding:7px 15px;border-radius:12px;background:#14110ee6;border:1px solid var(--bord)}
+
+/* Ouverture */
+.ouverture{position:relative;overflow:hidden;background:var(--noir) url(images/vagues-telephone.svg) center/cover no-repeat;display:flex;flex-direction:column;min-height:calc(100svh - 30px)}
+.ouverture::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--noir));pointer-events:none}
+.accroche{position:relative;z-index:2;padding-top:26px}
+h1{font-size:clamp(46px,15.6vw,82px);line-height:.92;text-shadow:0 2px 24px #0b0a09b0}
+.accroche p{margin-top:16px;font-size:18px;text-shadow:0 1px 12px #0b0a09}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bouton{flex:1 1 130px;min-height:54px;padding:0 18px;border-radius:14px;font:600 17px/1 var(--texte);cursor:pointer;border:1px solid var(--bord);background:#14110ee6;color:var(--argent);white-space:nowrap}
+.bouton.plein{border-color:#fff4e4;background:linear-gradient(170deg,#fffaf3,#d8cbbb 55%,#bfa88c);color:#17120d}
+.bouton:hover{border-color:#fff}
+.bouton:active{transform:translateY(1px)}
+.voiture{position:relative;z-index:1;display:block;width:104%;margin:auto -2% 3vh;height:auto}
+
+/* Sections */
+.section{padding-block:76px}
+.trajets{background:linear-gradient(180deg,var(--noir),var(--nuit))}
+.trajets p{margin-top:18px;font-size:19px;max-width:44ch;color:var(--brume)}
+.trajets strong{color:var(--argent);font-weight:600}
+
+.excursions{background:var(--nuit)}
+.chapeau{margin-top:14px;color:var(--brume)}
+.cartes{list-style:none;padding:0;margin-top:34px;display:grid;gap:16px}
+.carte{position:relative;overflow:hidden;border-radius:20px;padding:28px 24px 22px;background:linear-gradient(155deg,#3b342d,#1c1916 46%,#0f0d0c);border:1px solid var(--filet);display:flex;flex-direction:column}
+.carte::before{content:"";position:absolute;width:150%;height:230px;right:-60%;top:-150px;border-radius:50%;border:1px solid #d9c6ae80;background:linear-gradient(200deg,#8d7e6d66,transparent 62%);transform:rotate(18deg)}
+.carte:nth-child(even)::before{right:auto;left:-70%;top:-140px;transform:rotate(-20deg)}
+.carte>*{position:relative}
+.carte h3{font-size:36px}
+.etapes{list-style:none;padding:0;margin:20px 0 26px}
+.etapes li{position:relative;padding:0 0 12px 24px}
+.etapes li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;border:2px solid var(--bronze)}
+.etapes li:not(:last-child)::after{content:"";position:absolute;left:4px;top:20px;bottom:-7px;width:1px;background:var(--bord)}
+.prix{margin-top:auto;padding-top:15px;border-top:1px solid var(--filet);color:var(--bronze);font-size:15px}
+.regle{margin-top:24px;font-size:15px;color:var(--brume);max-width:66ch}
+
+.daniel .dedans{display:grid;gap:34px}
+.daniel p{margin-top:18px;font-size:19px;color:var(--brume);max-width:36ch}
+.flanc{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#1c1916}
+.flanc img{position:absolute;width:272%;max-width:none;height:auto;left:-115%;top:-97%}
+
+.contact{margin-top:-2px;background:linear-gradient(180deg,var(--noir) 12%,#0b0a0900 55%),url(images/vagues.svg) 70% center/cover no-repeat;padding-block:96px 110px}
+.contact p{margin-top:16px;font-size:19px;max-width:36ch}
+.contact .boutons{max-width:460px}
+
+.pied{border-top:1px solid var(--filet);padding-block:26px;font-size:14px;color:var(--brume)}
+.pied p+p{margin-top:6px}
+
+/* Barre fixe du téléphone, masquée quand les boutons de la page sont visibles */
+.barre{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0a09f2;border-top:1px solid var(--filet)}
+.barre .bouton{min-height:50px}
+.barre.cachee{display:none}
+.avis{position:fixed;z-index:6;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:var(--argent);color:#1b1510;font-size:15px}
+.avis:empty{display:none}
+
+@media screen and (max-width:899px){.pied{padding-bottom:96px}}
+@media screen and (min-width:900px){
+  :root{--marge:48px}
+  .ouverture{background-image:url(images/vagues.svg);min-height:min(calc(100svh - 30px),900px)}
+  .tete{padding-top:22px}
+  .nom{font-size:25px}
+  .accroche{padding-top:clamp(30px,6vh,64px)}
+  h1{font-size:clamp(84px,8.6vw,132px)}
+  .accroche p{font-size:21px;margin-top:20px}
+  .boutons{max-width:400px}
+  .voiture{position:absolute;margin:0;width:min(66vw,1080px);right:max(-3vw,calc(50% - 760px));bottom:-1%}
+  .section{padding-block:120px}
+  .trajets .dedans{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+  .trajets p{font-size:21px;margin:0}
+  .cartes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+  .carte{padding:38px 36px 26px}
+  .carte h3{font-size:48px}
+  .daniel .dedans{grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+  .daniel .flanc{order:2}
+  .contact{padding-block:150px 160px}
+  .barre{display:none}
+}
